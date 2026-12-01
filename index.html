@@ -257,6 +257,15 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 (function(){
   var splash=document.getElementById('jumiaWebSplash');
   if(!splash)return;
+  // Show the branded opening screen only on the first page opening in this tab.
+  // Refreshing the homepage in the same tab should go straight to the storefront.
+  try {
+    if (sessionStorage.getItem('jumiaSplashShownThisTab') === '1') {
+      splash.remove();
+      return;
+    }
+    sessionStorage.setItem('jumiaSplashShownThisTab','1');
+  } catch (_) {}
   function hideSplash(){
     window.setTimeout(function(){
       if(!splash.isConnected)return;
