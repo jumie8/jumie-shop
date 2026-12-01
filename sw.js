@@ -1,5 +1,5 @@
-const CACHE_NAME = "jumie-shell-v25";
-const APP_SHELL = ["./", "./manifest.webmanifest", "./icons/jumie-192.svg", "./icons/jumie-512.svg"];
+const CACHE_NAME = "jumie-shell-v26";
+const APP_SHELL = ["./manifest.webmanifest", "./icons/jumie-192.svg", "./icons/jumie-512.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
@@ -14,17 +14,24 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  const url = new URL(event.request.url);
-  // Never cache Supabase API requests, product images, or checkout requests.
-  if (url.origin !== self.location.origin || event.request.method !== "GET") return;
+  const request = event.request;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || request.method !== "GET") return;
+
+  // Always fetch dashboard pages fresh. Do not replay an older cached HTML page
+  // that could bring back the removed orange browser splash.
+  if (request.mode === "navigate) {
+    event.respondWith(fetch(request, { cache: "no-store" }));
+    return;
+  }
 
   event.respondWith(
-    fetch(event.request).then(response => {
+    fetch(request).then(response => {
       if (response && response.ok) {
         const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
       }
       return response;
-    }).catch(() => caches.match(event.request).then(cached => cached || caches.match("./")))
+    }).catch(() => caches.match(request))
   );
 });
