@@ -239,13 +239,13 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 .cart-checkout-dock{display:none!important;visibility:hidden!important;pointer-events:none!important}
 
 
-/* Single JUMlA Online Shopping launch screen */
-#jumiaSplash{position:fixed;inset:0;z-index:99999;background:#f68b1f;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:1;visibility:visible}
+/* JUMlA app launch screen matching the supplied recording */
+#jumiaSplash{position:fixed;inset:0;z-index:999999;background:#f68b1f;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;opacity:1;visibility:visible}
 html.show-jumia-splash #jumiaSplash{display:flex}
-#jumiaSplash .splash-emblem{width:176px;height:176px;border-radius:50%;background:#fff;display:grid;place-items:center}
-#jumiaSplash .splash-emblem svg{width:112px;height:112px;display:block}
-#jumiaSplash .splash-word{color:#fff;font-size:54px;line-height:1;font-weight:900;letter-spacing:-2px;font-family:Arial,Helvetica,sans-serif}
-@media(max-width:480px){#jumiaSplash .splash-emblem{width:176px;height:176px}#jumiaSplash .splash-word{font-size:52px}}
+#jumiaSplash .splash-emblem{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center}
+#jumiaSplash .splash-emblem svg{width:42px;height:42px;display:block}
+#jumiaSplash .splash-word{color:#fff;font-size:17px;line-height:1;font-weight:800;letter-spacing:-.4px;font-family:Arial,Helvetica,sans-serif}
+@media(min-width:600px){#jumiaSplash .splash-emblem{width:64px;height:64px}#jumiaSplash .splash-emblem svg{width:50px;height:50px}#jumiaSplash .splash-word{font-size:20px}}
 </style>
 </head>
 <body>
@@ -875,7 +875,7 @@ const list=document.getElementById('products');if(list){new MutationObserver(dec
     window.setTimeout(function(){
       splash.remove();
       document.documentElement.classList.remove('show-jumia-splash');
-    },2200);
+    },3200);
   });
 })();
 </script>
