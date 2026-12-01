@@ -239,36 +239,14 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 .cart-checkout-dock{display:none!important;visibility:hidden!important;pointer-events:none!important}
 
 
-/* JUMlA app launch screen matching the supplied recording */
-#jumiaSplash{position:fixed;inset:0;z-index:999999;background:#f68b1f;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;opacity:1;visibility:visible}
-html.show-jumia-splash #jumiaSplash{display:flex}
-#jumiaSplash .splash-emblem{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center}
-#jumiaSplash .splash-emblem svg{width:42px;height:42px;display:block}
-#jumiaSplash .splash-word{color:#fff;font-size:17px;line-height:1;font-weight:800;letter-spacing:-.4px;font-family:Arial,Helvetica,sans-serif}
-@media(min-width:600px){#jumiaSplash .splash-emblem{width:64px;height:64px}#jumiaSplash .splash-emblem svg{width:50px;height:50px}#jumiaSplash .splash-word{font-size:20px}}
 </style>
 </head>
 <body>
-<script>
-(function(){
-  try {
-    if (!sessionStorage.getItem("jumiaSplashSeen-v2")) {
-      sessionStorage.setItem("jumiaSplashSeen-v2","1");
-      document.documentElement.classList.add("show-jumia-splash");
-    }
-  } catch (_) {}
-})();
-</script>
 
 
 
 
-<div id="jumiaSplash" role="status" aria-label="JUMlA Online Shopping loading">
-  <div class="splash-emblem" aria-hidden="true">
-    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path fill="#f68b1f" d="M60 5 74.7 35.2 108 40.1 84 63.5 89.7 96.7 60 81 30.3 96.7 36 63.5 12 40.1 45.3 35.2Z"/></svg>
-  </div>
-  <div class="splash-word">JUMlA</div>
-</div>
+
 <div class="jumie-utility"><span>Welcome to JUMlA Online Shopping</span><span><a href="#help">Help Centre</a>　<a href="#account">My Account</a>　<a href="#sell">Sell on JUMlA</a></span></div>
 <header class="jumie-main-header"><div class="jumie-head-inner">
 <button class="jumie-menu-toggle" id="jumieMenuOpen" aria-label="Open categories">☰</button>
@@ -867,16 +845,5 @@ const list=document.getElementById('products');if(list){new MutationObserver(dec
 
 
 
-<script>
-(function(){
-  var splash=document.getElementById('jumiaSplash');
-  if(!splash || !document.documentElement.classList.contains('show-jumia-splash')) return;
-  window.addEventListener('load',function(){
-    window.setTimeout(function(){
-      splash.remove();
-      document.documentElement.classList.remove('show-jumia-splash');
-    },3200);
-  });
-})();
-</script>
+
 </body></html>
