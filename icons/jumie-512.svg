@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<circle cx="256" cy="256" r="246" fill="#ffffff"/>
-<path d="M256 64 311 178 437 196 346 284 368 409 256 350 144 409 166 284 75 196 201 178Z" fill="#f68b1f"/>
+<rect x="8" y="8" width="496" height="496" rx="112" fill="#f68b1f"/>
+<circle cx="256" cy="218" r="126" fill="#ffffff"/>
+<path d="M256 112 286 181 361 188 305 239 320 313 256 276 192 313 207 239 151 188 226 181Z" fill="#f68b1f"/>
+<text x="256" y="421" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="800" letter-spacing="-3" fill="#ffffff">JUMlA</text>
 </svg>
