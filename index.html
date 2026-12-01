@@ -252,8 +252,8 @@ html.show-jumia-splash #jumiaSplash{display:flex}
 <script>
 (function(){
   try {
-    if (!sessionStorage.getItem("jumiaSplashSeen")) {
-      sessionStorage.setItem("jumiaSplashSeen","1");
+    if (!sessionStorage.getItem("jumiaSplashSeen-v2")) {
+      sessionStorage.setItem("jumiaSplashSeen-v2","1");
       document.documentElement.classList.add("show-jumia-splash");
     }
   } catch (_) {}
@@ -875,7 +875,7 @@ const list=document.getElementById('products');if(list){new MutationObserver(dec
     window.setTimeout(function(){
       splash.remove();
       document.documentElement.classList.remove('show-jumia-splash');
-    },1800);
+    },2200);
   });
 })();
 </script>
