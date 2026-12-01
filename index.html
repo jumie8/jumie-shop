@@ -239,29 +239,10 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 .cart-checkout-dock{display:none!important;visibility:hidden!important;pointer-events:none!important}
 
 
-/* Browser-only JUMlA opening screen. Installed app uses Android's native splash. */
-#jumiaWebSplash{position:fixed;inset:0;z-index:999999;background:#f68b1f;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;opacity:1;visibility:visible}
-#jumiaWebSplash .splash-emblem{width:110px!important;height:110px!important;min-width:110px!important;min-height:110px!important;border-radius:50%;background:#fff;display:grid;place-items:center}
-#jumiaWebSplash .splash-emblem svg{width:86px!important;height:86px!important;display:block}
-#jumiaWebSplash .splash-word{color:#fff;font-size:34px!important;line-height:1;font-weight:800;letter-spacing:-.4px;font-family:Arial,Helvetica,sans-serif}
-#jumiaWebSplash.is-gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease}
 </style>
 </head>
 <body>
-<div id="jumiaWebSplash" role="status" aria-label="JUMlA Online Shopping loading">
-  <div class="splash-emblem" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path fill="#f68b1f" d="M60 5 74.7 35.2 108 40.1 84 63.5 89.7 96.7 60 81 30.3 96.7 36 63.5 12 40.1 45.3 35.2Z"/></svg></div>
-  <div class="splash-word">JUMlA</div>
-</div>
-<script>
-(function(){
-  var splash=document.getElementById('jumiaWebSplash');
-  var installed=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
-  if(installed){splash.remove();return;}
-  window.addEventListener('load',function(){
-    window.setTimeout(function(){if(splash){splash.classList.add('is-gone');window.setTimeout(function(){splash.remove();},220);}},1800);
-  });
-})();
-</script>
+
 
 
 
