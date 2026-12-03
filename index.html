@@ -491,7 +491,6 @@ async function openJumieConversation(conversationId,session){
    try{
     const send=await fetch(URL+'/rest/v1/jumie_messages',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({conversation_id:conversationId,sender_id:session.user.id,body})});
     if(!send.ok)throw Error('Message could not be sent: '+(await send.text()).slice(0,160));
-    await fetch(URL+'/rest/v1/jumie_conversations?id=eq.'+encodeURIComponent(conversationId),{method:'PATCH',headers:{...headers,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({updated_at:new Date().toISOString()})});
     await openJumieConversation(conversationId,session);
    }catch(err){const status=$('jumieSendMessageStatus');if(status)status.textContent=err.message;btn.disabled=false;btn.textContent='Send message'}
   });
