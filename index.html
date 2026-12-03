@@ -288,7 +288,7 @@ main{max-width:1360px}
  .account-panel{border-radius:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style>
+.jumie-message-thread{max-height:430px;overflow:auto;padding:12px;background:#f7f8fa;border-radius:12px}.jumie-message-thread .seller-item{max-width:88%;border-radius:14px!important;background:#fff!important;box-shadow:0 2px 8px #18202c08}.jumie-message-thread .seller-item b{color:#d96a00}.jumie-message-thread .seller-item p{white-space:pre-wrap;overflow-wrap:anywhere}.jumie-message-thread .seller-item small{color:#68717d}.jumie-message-thread .seller-item:has(b:first-child){border-color:#e9edf2!important}.jumieCustomerSupport form textarea{border-radius:12px;padding:12px}.jumieCustomerSupport form button{background:#f79000;border-radius:10px;color:white;font-weight:700}@media(max-width:600px){.jumie-message-thread{max-height:52vh}.jumie-message-thread .seller-item{max-width:94%}}</style>
 
 <style>
 .seller-center{border:1px solid #f0c18f;background:#fff}
@@ -515,6 +515,7 @@ async function loadJumieCustomerSupport(){
   const messages=await mr.json();
   box.innerHTML='<p class="account-note">Chat status: '+esc(conv.status.toUpperCase())+'</p><button type="button" class="secondary" id="refreshCustomerSupportChat">Refresh chat</button><div class="jumie-message-thread">'+(messages.length?messages.map(m=>'<div class="seller-item" style="margin:8px 0"><b>'+(m.sender_id===session.user.id?'You':'JUMIE Support')+'</b><p>'+esc(m.body)+'</p><small class="hint">'+new Date(m.created_at).toLocaleString('en-NG')+'</small></div>').join(''):'<p class="account-note">Send us your first message.</p>')+'</div>'+(conv.status==='open'?'<form id="jumieCustomerSupportForm"><label>Your message<textarea name="body" rows="3" maxlength="4000" required placeholder="How can we help you?"></textarea></label><button type="submit">Send message</button></form>':'<p class="account-note">This support chat is closed.</p>')+'<p id="jumieCustomerSupportStatus" class="account-note" role="status"></p>';
   $('refreshCustomerSupportChat')?.addEventListener('click',loadJumieCustomerSupport);
+  if(window.jumieSupportPoll)clearInterval(window.jumieSupportPoll);window.jumieSupportPoll=setInterval(()=>{if(document.visibilityState==='visible')loadJumieCustomerSupport()},7000);
   $('jumieCustomerSupportForm')?.addEventListener('submit',async e=>{
    e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button'),body=String(new FormData(form).get('body')||'').trim();if(!body)return;btn.disabled=true;btn.textContent='Sending…';
    try{const sr=await fetch(URL+'/rest/v1/jumie_support_messages',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({conversation_id:conv.id,sender_id:session.user.id,body})});if(!sr.ok)throw Error((await sr.text()).slice(0,180));await loadJumieCustomerSupport()}catch(e){$('jumieCustomerSupportStatus').textContent=e.message;btn.disabled=false;btn.textContent='Send message'}
