@@ -19,6 +19,18 @@ h1{font-size:25px;margin:0 0 6px}h2{font-size:19px;margin:0 0 14px}.muted,.note{
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.wide{grid-column:1/-1}.actions{display:flex;gap:7px;flex-wrap:wrap}.hidden{display:none!important}
 #message{padding:10px;border-radius:8px;background:#fff4e8;color:#8a4700;margin:12px 0;font-size:13px}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}header{padding:12px}.stat b{font-size:20px}}
+
+:root{--orange:#f68b1f;--dark:#df6500;--ink:#202124;--muted:#68707b;--line:#e7e9ef;--bg:#f5f6fa}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#fff8f1 0,#f5f6fa 230px)}
+header{backdrop-filter:blur(12px);box-shadow:0 4px 18px #2027330d;border-bottom:1px solid #f0f0f0}
+.brand{letter-spacing:-.8px}
+main{max-width:1320px}
+.panel,.stat{box-shadow:0 5px 20px #20273308;border-radius:15px}
+button{transition:filter .15s,transform .15s}
+button:hover:not(:disabled){filter:brightness(.97);transform:translateY(-1px)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 3px #f68b1f22}
+th{position:sticky;top:0;z-index:1}
+@media(max-width:700px){main{margin:15px auto}.panel{padding:14px}.tabs{overflow:auto;flex-wrap:nowrap}.tabs button{white-space:nowrap}}
 </style>
 </head>
 <body>
