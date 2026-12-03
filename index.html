@@ -569,7 +569,7 @@ async function loadSellerCenter(){
    target.innerHTML='<div><b>'+esc(profile.store_name)+'</b> &nbsp; <span class="seller-pill '+esc(profile.status)+'">'+esc(profile.status.toUpperCase())+'</span></div>'+
     '<p class="account-note">Seller account created '+(profile.created_at?new Date(profile.created_at).toLocaleDateString('en-NG'):'')+'. '+(profile.status==='approved'?'Your store is approved.':'Your store must be approved by JUMIE before you can list products and withdraw earnings.')+'</p>'+
     '<details><summary><b>Store and bank details</b></summary>'+form(profile)+'</details><p id="sellerProfileMessage" class="account-note" role="status"></p>'+
-    (profile.status==='approved'?'<div id="sellerWalletArea"><h3>💰 Your Seller Wallet</h3><p class="account-note">Loading wallet…</p></div><h3>➕ Add a product</h3><form id="sellerProductForm" class="seller-form"><label>Product name<input name="name" required maxlength="160"></label><label>Price (₦)<input name="price" type="number" min="1" step="1" required></label><label>Stock quantity<input name="stock" type="number" min="0" step="1" value="1" required></label><label>Product image URL<input name="image_url" type="url" placeholder="https://..."></label><label class="wide">Description<textarea name="description" rows="3" required></textarea></label><div class="wide"><button type="submit">Publish product</button></div></form><p id="sellerProductMessage" class="account-note" role="status"></p><h3>Your products</h3><div id="sellerProductsList" class="account-note">Loading products…</div>':'')+
+    (profile.status==='approved'?'<div id="sellerWalletArea"><h3>💰 Your Seller Wallet</h3><p class="account-note">Loading wallet…</p></div><h3>➕ Add a product</h3><form id="sellerProductForm" class="seller-form"><label>Product name<input name="name" required maxlength="160"></label><label>Price (₦)<input name="price" type="number" min="1" step="1" required></label><label>Stock quantity<input name="stock" type="number" min="0" step="1" value="1" required></label><div class="wide seller-image-upload"><label for="sellerProductImage">Product photos</label><input id="sellerProductImage" name="product_image" type="file" accept="image/*" hidden><button type="button" id="chooseSellerProductImage" class="secondary">Choose photos from phone gallery</button><span id="sellerProductImageName" class="account-note">No photo selected</span></div><label class="wide">Description<textarea name="description" rows="3" required></textarea></label><div class="wide"><button type="submit">Publish product</button></div></form><p id="sellerProductMessage" class="account-note" role="status"></p><h3>Your products</h3><div id="sellerProductsList" class="account-note">Loading products…</div>':'')+
     '';
   }
   const profileForm=document.getElementById('sellerProfileForm');
@@ -614,10 +614,26 @@ async function loadSellerCenter(){
     }catch(err){msg.textContent=err.message;btn.disabled=false;btn.textContent='Request payout'}
    });
    const productForm=$('sellerProductForm');
+   const productImageInput=$('sellerProductImage');
+   $('chooseSellerProductImage')?.addEventListener('click',()=>productImageInput?.click());
+   productImageInput?.addEventListener('change',()=>{
+    const chosen=productImageInput.files?.[0];
+    $('sellerProductImageName').textContent=chosen?chosen.name+' ('+(chosen.size/1024/1024).toFixed(2)+' MB)':'No photo selected';
+   });
    productForm?.addEventListener('submit',async e=>{
     e.preventDefault();const btn=productForm.querySelector('button');btn.disabled=true;btn.textContent='Publishing…';
     const data=Object.fromEntries(new FormData(productForm).entries());data.price=Number(data.price);data.stock=Number(data.stock);data.seller_id=profile.id;
     try{
+     const imageFile=productImageInput?.files?.[0];
+     if(!imageFile)throw Error('Please choose a product photo from your phone gallery.');
+     if(!imageFile.type.startsWith('image/'))throw Error('Please select an image file.');
+     if(imageFile.size>8*1024*1024)throw Error('Please choose an image smaller than 8 MB.');
+     const safeName=imageFile.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+     const imagePath=profile.id+'/'+Date.now()+'-'+safeName;
+     const uploadRes=await fetch(URL+'/storage/v1/object/jumie-products/'+imagePath,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':imageFile.type,'x-upsert':'false'},body:imageFile});
+     if(!uploadRes.ok)throw Error('Photo upload failed: '+(await uploadRes.text()).slice(0,180));
+     data.image_url=URL+'/storage/v1/object/public/jumie-products/'+imagePath;
+     delete data.product_image;
      const response=await fetch(URL+'/rest/v1/products',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(data)});
      if(!response.ok)throw Error((await response.text()).slice(0,240)||'Could not publish product');
      $('sellerProductMessage').textContent='Product published successfully.';
