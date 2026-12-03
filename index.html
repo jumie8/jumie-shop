@@ -818,7 +818,7 @@ async function loadSellerCenter(){
      const sellerHeaders={apikey:KEY,Authorization:'Bearer '+uploadSession.access_token,Accept:'application/json'};
      const uploadedImageUrls=await Promise.all(imageFiles.map(async(file,index)=>{
       const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-      const imagePath=profile.id+'/'+Date.now()+'-'+index+'-'+safeName;
+      const imagePath=uploadSession.user.id+'/'+Date.now()+'-'+index+'-'+safeName;
       const uploadRes=await fetch(URL+'/storage/v1/object/jumie-products/'+imagePath,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+uploadSession.access_token,'Content-Type':file.type,'x-upsert':'false'},body:file});
       if(!uploadRes.ok)throw Error('Photo upload failed (HTTP '+uploadRes.status+'): '+(await uploadRes.text()).slice(0,180));
       return URL+'/storage/v1/object/public/jumie-products/'+imagePath;
