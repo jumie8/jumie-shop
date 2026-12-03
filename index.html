@@ -504,15 +504,15 @@ async function startJumieConversation(productId){
  try{
   const product=products.find(p=>String(p.id)===String(productId));
   if(!product?.seller_id){alert('This product does not have a seller account attached yet.');return}
-  const sellerRes=await fetch(URL+'/rest/v1/seller_profiles?select=id,user_id,store_name&id=eq.'+encodeURIComponent(product.seller_id)+'&status=eq.approved',{headers,cache:'no-store'});
+  const sellerRes=await fetch(URL+'/rest/v1/rpc/get_jumie_seller_for_product',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({p_product_id:Number(product.id)}),cache:'no-store'});
   if(!sellerRes.ok)throw Error('Could not find this product’s seller.');
-  const sellers=await sellerRes.json(),seller=sellers[0];if(!seller?.user_id)throw Error('This seller is not available for messaging.');
-  if(seller.user_id===session.user.id){alert('You cannot message your own store.');return}
-  const existingRes=await fetch(URL+'/rest/v1/jumie_conversations?select=id&product_id=eq.'+encodeURIComponent(product.id)+'&buyer_id=eq.'+encodeURIComponent(session.user.id)+'&seller_id=eq.'+encodeURIComponent(seller.user_id)+'&limit=1',{headers,cache:'no-store'});
+  const sellers=await sellerRes.json(),seller=sellers[0];if(!seller?.seller_user_id)throw Error('This seller is not available for messaging.');
+  if(seller.seller_user_id===session.user.id){alert('You cannot message your own store.');return}
+  const existingRes=await fetch(URL+'/rest/v1/jumie_conversations?select=id&product_id=eq.'+encodeURIComponent(product.id)+'&buyer_id=eq.'+encodeURIComponent(session.user.id)+'&seller_id=eq.'+encodeURIComponent(seller.seller_user_id)+'&limit=1',{headers,cache:'no-store'});
   if(!existingRes.ok)throw Error('Could not open conversation.');
   let rows=await existingRes.json(),conversation=rows[0];
   if(!conversation){
-   const create=await fetch(URL+'/rest/v1/jumie_conversations',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({product_id:product.id,buyer_id:session.user.id,seller_id:seller.user_id})});
+   const create=await fetch(URL+'/rest/v1/jumie_conversations',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({product_id:product.id,buyer_id:session.user.id,seller_id:seller.seller_user_id})});
    if(!create.ok)throw Error('Could not start conversation: '+(await create.text()).slice(0,180));
    conversation=(await create.json())[0];
   }
