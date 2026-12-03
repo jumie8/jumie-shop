@@ -370,6 +370,7 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
  <div class="account-menu"><h3>Need Assistance?</h3><a href="#help">ⓘ　 Help & Support　›</a><h3>My JUMlA Account</h3><a href="#myOrders">▣　 Orders　›</a><a href="#inbox">✉　 Inbox　›</a><a href="#reviews">▤　 Ratings & Reviews　›</a><a href="#vouchers">♧　 Vouchers　›</a><button data-view="wishlist">♡　 Wishlist　›</button><a href="#sellerCenterPanel">🏪　 Seller Centre　›</a><a href="#recent">◷　 Recently Viewed　›</a></div>
 <section class="account-panel" id="account"><h2>👤 Your JUMlA Account</h2><div id="accountState">Sign in or create an account to get started.</div><form id="accountForm"><input id="accountEmail" type="email" placeholder="Email address" autocomplete="email" required><input id="accountPassword" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password" minlength="6" required><button type="button" id="accountLogin">Log In</button><button type="button" id="accountSignup" class="secondary">Create Account</button></form><p class="account-note" id="accountMessage">Use an email address you can access. Never share your password or verification code.</p></section>
 <section class="account-panel" id="myOrders"><h2>📦 My Orders</h2><div id="customerOrders"><p class="account-note">Sign in to view your orders and delivery progress.</p></div></section>
+<section class="account-panel" id="inbox"><h2>✉️ Inbox</h2><div id="jumieInbox"><p class="account-note">Sign in to view messages from buyers and sellers.</p></div></section>
 
 <section class="account-panel seller-center" id="sellerCenterPanel" style="display:none">
  <h2>🏪 JUMIE Seller Centre</h2>
@@ -415,7 +416,7 @@ const URL='https://vwiohwwquxiqytqcbwtj.supabase.co',KEY='sb_publishable_FGJ4Xs5
 const $=id=>document.getElementById(id),money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function icon(n){n=(n||'').toLowerCase();if(/iphone|phone|samsung|tecno|infinix|pixel|redmi/.test(n))return'📱';if(/laptop|computer/.test(n))return'💻';if(/ear|airpod|speaker/.test(n))return'🎧';if(/watch/.test(n))return'⌚';return'🛍️';}
-function render(){let q=$('search').value.toLowerCase().trim(),list=products.filter(p=>{const hay=((p.name||'')+' '+(p.description||'')).toLowerCase();const matchesSearch=hay.includes(q);const terms={phones:['phone','iphone','samsung','tecno','infinix','tablet'],fashion:['fashion','dress','shirt','shoe','bag','clothing'],beauty:['beauty','makeup','skin','hair','perfume'],home:['home','kitchen','cook','chair','bed','appliance'],electronics:['laptop','computer','electronic','speaker','headphone','watch']};const matchesCategory=activeCategory==='all'||(terms[activeCategory]||[]).some(t=>hay.includes(t));return matchesSearch&&matchesCategory;});const sort=$('productSort')?.value||'recommended';if(sort==='price-low')list.sort((a,b)=>Number(a.price)-Number(b.price));if(sort==='price-high')list.sort((a,b)=>Number(b.price)-Number(a.price));if(sort==='name')list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));$('products').innerHTML=list.length?list.map(p=>`<article class="product"><button class="wishlist-toggle" data-wish-id="${esc(p.id)}" aria-label="Save to wishlist">♡</button>${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(p.name)}</div>`}<div class="info"><h3>${esc(p.name)}</h3><p class="price">${money(p.price)}</p><p class="stock">${p.stock==null||p.stock===''?'Availability to be confirmed':Number(p.stock)>0?p.stock+' available':'Out of stock'}</p><button class="add" data-id="${esc(p.id)}" ${p.stock!=null&&p.stock!==''&&Number(p.stock)<=0?'disabled':''}>🛒 Add to Cart</button></div></article>`).join(''):'<p>No products found.</p>';/* Add-to-cart clicks are handled once by the document-level listener below. */document.querySelectorAll('[data-wish-id]').forEach(b=>{b.classList.toggle('saved',wishlist.includes(String(b.dataset.wishId)));b.onclick=()=>toggleWish(b.dataset.wishId)});}
+function render(){let q=$('search').value.toLowerCase().trim(),list=products.filter(p=>{const hay=((p.name||'')+' '+(p.description||'')).toLowerCase();const matchesSearch=hay.includes(q);const terms={phones:['phone','iphone','samsung','tecno','infinix','tablet'],fashion:['fashion','dress','shirt','shoe','bag','clothing'],beauty:['beauty','makeup','skin','hair','perfume'],home:['home','kitchen','cook','chair','bed','appliance'],electronics:['laptop','computer','electronic','speaker','headphone','watch']};const matchesCategory=activeCategory==='all'||(terms[activeCategory]||[]).some(t=>hay.includes(t));return matchesSearch&&matchesCategory;});const sort=$('productSort')?.value||'recommended';if(sort==='price-low')list.sort((a,b)=>Number(a.price)-Number(b.price));if(sort==='price-high')list.sort((a,b)=>Number(b.price)-Number(a.price));if(sort==='name')list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));$('products').innerHTML=list.length?list.map(p=>`<article class="product"><button class="wishlist-toggle" data-wish-id="${esc(p.id)}" aria-label="Save to wishlist">♡</button>${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(p.name)}</div>`}<div class="info"><h3>${esc(p.name)}</h3><p class="price">${money(p.price)}</p><p class="stock">${p.stock==null||p.stock===''?'Availability to be confirmed':Number(p.stock)>0?p.stock+' available':'Out of stock'}</p><button class="add" data-id="${esc(p.id)}" ${p.stock!=null&&p.stock!==''&&Number(p.stock)<=0?'disabled':''}>🛒 Add to Cart</button>${p.seller_id?'<button class="secondary" data-message-seller="'+esc(p.id)+'">Message seller</button>':''}</div></article>`).join(''):'<p>No products found.</p>';/* Add-to-cart clicks are handled once by the document-level listener below. */document.querySelectorAll('[data-wish-id]').forEach(b=>{b.classList.toggle('saved',wishlist.includes(String(b.dataset.wishId)));b.onclick=()=>toggleWish(b.dataset.wishId)});}
 function renderFlashDeals(){
  const target=$('flashProducts');if(!target)return;
  if(!products.length){target.innerHTML='<div class="jumie-flash-loading">No products are available for today’s featured picks yet.</div>';return}
@@ -452,7 +453,73 @@ function renderWishlist(){const box=$('wishlistContent');if(!box)return;const re
 box.querySelectorAll('[data-wish-add]').forEach(b=>b.onclick=()=>add(b.dataset.wishAdd));box.querySelectorAll('[data-wish-remove]').forEach(b=>b.onclick=()=>toggleWish(b.dataset.wishRemove));}
 function categoryFor(p){const n=((p.name||'')+' '+(p.description||'')).toLowerCase();if(/phone|iphone|samsung|tecno|infinix|tablet/.test(n))return'Phones & Tablets';if(/fashion|dress|shirt|shoe|bag|clothing|watch/.test(n))return'Fashion';if(/beauty|makeup|skin|hair|perfume/.test(n))return'Health & Beauty';if(/laptop|computer|electronic|speaker|headphone|charger|power bank/.test(n))return'Electronics';if(/home|kitchen|cook|chair|bed|appliance|pillow/.test(n))return'Home & Office';if(/grocery|food|drink/.test(n))return'Groceries';return'Other Products'}
 function renderCategories(){const names=['Home & Office','Phones & Tablets','Fashion','Health & Beauty','Electronics','Computing','Grocery','Garden & Outdoors','Automobile','Sporting Goods','Other Products'];const tabs=$('categoryTabs'),content=$('categoryContent');if(!tabs||!content)return;const selected=window.jumieSelectedCategory||names[0];tabs.innerHTML=names.map(n=>'<button class="'+(selected===n?'active':'')+'" data-cat-tab="'+esc(n)+'">'+esc(n)+'</button>').join('');const groups=selected==='Home & Office'?['All Products','Home & Office','Appliances','Small Appliances']:selected==='Phones & Tablets'?['All Products','Smartphones','Tablets','Phone Accessories']:selected==='Fashion'?['All Products','Clothing','Shoes','Bags']:selected==='Health & Beauty'?['All Products','Beauty','Personal Care']:selected==='Electronics'?['All Products','Electronics','Accessories']:['All Products',selected];const subset=selected==='Home & Office'?products.filter(p=>['Home & Office','Other Products'].includes(categoryFor(p))):products.filter(p=>categoryFor(p)===selected);content.innerHTML=groups.map((g,i)=>'<section class="category-group"><h3>'+esc(g)+(i===0?'<span>›</span>':'<a href="#categoryProducts">See All</a>')+'</h3><div class="category-mini-grid">'+(i===0?subset.slice(0,3):subset.slice(i*3,(i+1)*3)).map(p=>'<button data-category-product="'+esc(p.id)+'">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="">':'<span>'+icon(p.name)+'</span>')+'<small>'+esc(p.name)+'</small></button>').join('')+'</div></section>').join('')||'<div class="empty-state">Products in this category will appear here as you add them to JUMIE.</div>';tabs.querySelectorAll('[data-cat-tab]').forEach(b=>b.onclick=()=>{window.jumieSelectedCategory=b.dataset.catTab;renderCategories()});content.querySelectorAll('[data-category-product]').forEach(b=>b.onclick=()=>{const p=products.find(x=>String(x.id)===b.dataset.categoryProduct);if(p){recentlyViewed=[String(p.id),...recentlyViewed.filter(x=>x!==String(p.id))].slice(0,6);localStorage.setItem('jumieRecent',JSON.stringify(recentlyViewed));showView('home');$('search').value=p.name;render()}})}
-function showView(view){const ids={home:'homeView',categories:'categoriesView',cart:'cartView',wishlist:'wishlistView',account:'accountView'};Object.entries(ids).forEach(([k,id])=>$(id)?.classList.toggle('active',k===view));document.querySelectorAll('.bottomnav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='categories')renderCategories();if(view==='wishlist')renderWishlist();if(view==='account'){const s=readCustomerSession();$('accountWelcome').innerHTML=s&&s.user?'<h2>Welcome '+esc((s.user.email||'JUMlA Online Shopping customer').split('@')[0])+'!</h2><p>'+esc(s.user.email||'')+'</p>':'<h2>Welcome to JUMlA!</h2><p>Sign in to manage your account.</p>';}if(view==='cart')renderCart();window.scrollTo({top:0,behavior:'smooth'})}
+async function loadJumieInbox(){
+ const box=$('jumieInbox');if(!box)return;
+ const session=await getFreshCustomerSession().catch(()=>null);
+ if(!session?.user?.id||!session?.access_token){box.innerHTML='<p class="account-note">Please sign in to use your inbox.</p>';return}
+ const headers={apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'};
+ box.innerHTML='<p class="account-note">Loading your messages…</p>';
+ try{
+  const res=await fetch(URL+'/rest/v1/jumie_conversations?select=id,product_id,buyer_id,seller_id,created_at,updated_at&or=(buyer_id.eq.'+encodeURIComponent(session.user.id)+',seller_id.eq.'+encodeURIComponent(session.user.id)+')&order=updated_at.desc',{headers,cache:'no-store'});
+  if(!res.ok)throw Error('Could not load inbox ('+res.status+').');
+  const conversations=await res.json();
+  if(!conversations.length){box.innerHTML='<p class="account-note">Your inbox is empty. Choose a product and tap “Message seller” to start a conversation.</p>';return}
+  const ids=[...new Set(conversations.flatMap(c=>[c.buyer_id,c.seller_id]))];
+  const profileRes=await fetch(URL+'/rest/v1/seller_profiles?select=user_id,store_name,phone&user_id=in.('+ids.join(',')+')',{headers,cache:'no-store'});
+  const profiles=profileRes.ok?await profileRes.json():[];
+  const profileMap=Object.fromEntries(profiles.map(p=>[p.user_id,p]));
+  box.innerHTML='<button type="button" class="secondary" id="refreshJumieInbox">Refresh inbox</button><div id="jumieConversationList">'+conversations.map(c=>{
+   const otherId=c.buyer_id===session.user.id?c.seller_id:c.buyer_id,profile=profileMap[otherId],title=profile?.store_name||(c.buyer_id===session.user.id?'Seller':'Customer');
+   return '<button type="button" class="seller-item" data-open-conversation="'+esc(c.id)+'"><b>'+esc(title)+'</b><span class="hint"> · '+(c.buyer_id===session.user.id?'Seller conversation':'Customer conversation')+'</span><br><small>'+new Date(c.updated_at||c.created_at).toLocaleString('en-NG')+'</small></button>';
+  }).join('')+'</div><div id="jumieActiveConversation" class="account-note">Select a conversation to read and reply.</div>';
+  $('refreshJumieInbox')?.addEventListener('click',loadJumieInbox);
+  box.querySelectorAll('[data-open-conversation]').forEach(b=>b.addEventListener('click',()=>openJumieConversation(b.dataset.openConversation,session)));
+ }catch(e){box.innerHTML='<p class="account-note">'+esc(e.message)+'</p><button type="button" id="retryJumieInbox">Try again</button>';$('retryJumieInbox')?.addEventListener('click',loadJumieInbox)}
+}
+async function openJumieConversation(conversationId,session){
+ const box=$('jumieActiveConversation');if(!box)return;
+ const headers={apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'};
+ box.innerHTML='<p>Loading conversation…</p>';
+ try{
+  const res=await fetch(URL+'/rest/v1/jumie_messages?select=id,sender_id,body,created_at&conversation_id=eq.'+encodeURIComponent(conversationId)+'&order=created_at.asc&limit=200',{headers,cache:'no-store'});
+  if(!res.ok)throw Error('Could not load messages.');
+  const messages=await res.json();
+  box.innerHTML='<div class="jumie-message-thread">'+(messages.length?messages.map(m=>'<div class="seller-item" style="margin:8px 0"><b>'+ (m.sender_id===session.user.id?'You':'Other participant')+'</b><p>'+esc(m.body)+'</p><small class="hint">'+new Date(m.created_at).toLocaleString('en-NG')+'</small></div>').join(''):'<p class="account-note">No messages yet. Send the first message.</p>')+'</div><form id="jumieSendMessageForm"><label>Message<textarea name="body" rows="3" maxlength="4000" required placeholder="Write a message…"></textarea></label><button type="submit">Send message</button></form><p id="jumieSendMessageStatus" class="account-note" role="status"></p>';
+  $('jumieSendMessageForm')?.addEventListener('submit',async e=>{
+   e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button'),body=String(new FormData(form).get('body')||'').trim();if(!body)return;
+   btn.disabled=true;btn.textContent='Sending…';
+   try{
+    const send=await fetch(URL+'/rest/v1/jumie_messages',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({conversation_id:conversationId,sender_id:session.user.id,body})});
+    if(!send.ok)throw Error('Message could not be sent: '+(await send.text()).slice(0,160));
+    await fetch(URL+'/rest/v1/jumie_conversations?id=eq.'+encodeURIComponent(conversationId),{method:'PATCH',headers:{...headers,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({updated_at:new Date().toISOString()})});
+    await openJumieConversation(conversationId,session);
+   }catch(err){const status=$('jumieSendMessageStatus');if(status)status.textContent=err.message;btn.disabled=false;btn.textContent='Send message'}
+  });
+ }catch(e){box.innerHTML='<p class="account-note">'+esc(e.message)+'</p>'}
+}
+async function startJumieConversation(productId){
+ const session=await getFreshCustomerSession().catch(()=>null);
+ if(!session?.user?.id||!session?.access_token){alert('Please sign in before messaging a seller.');showView('account');return}
+ const headers={apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'};
+ try{
+  const product=products.find(p=>String(p.id)===String(productId));
+  if(!product?.seller_id){alert('This product does not have a seller account attached yet.');return}
+  const sellerRes=await fetch(URL+'/rest/v1/seller_profiles?select=id,user_id,store_name&id=eq.'+encodeURIComponent(product.seller_id)+'&status=eq.approved',{headers,cache:'no-store'});
+  if(!sellerRes.ok)throw Error('Could not find this product’s seller.');
+  const sellers=await sellerRes.json(),seller=sellers[0];if(!seller?.user_id)throw Error('This seller is not available for messaging.');
+  if(seller.user_id===session.user.id){alert('You cannot message your own store.');return}
+  const existingRes=await fetch(URL+'/rest/v1/jumie_conversations?select=id&product_id=eq.'+encodeURIComponent(product.id)+'&buyer_id=eq.'+encodeURIComponent(session.user.id)+'&seller_id=eq.'+encodeURIComponent(seller.user_id)+'&limit=1',{headers,cache:'no-store'});
+  if(!existingRes.ok)throw Error('Could not open conversation.');
+  let rows=await existingRes.json(),conversation=rows[0];
+  if(!conversation){
+   const create=await fetch(URL+'/rest/v1/jumie_conversations',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({product_id:product.id,buyer_id:session.user.id,seller_id:seller.user_id})});
+   if(!create.ok)throw Error('Could not start conversation: '+(await create.text()).slice(0,180));
+   conversation=(await create.json())[0];
+  }
+  showView('account');document.getElementById('inbox')?.scrollIntoView({behavior:'smooth'});await loadJumieInbox();await openJumieConversation(conversation.id,session);
+ }catch(e){alert(e.message)}
+}
+function showView(view){const ids={home:'homeView',categories:'categoriesView',cart:'cartView',wishlist:'wishlistView',account:'accountView'};Object.entries(ids).forEach(([k,id])=>$(id)?.classList.toggle('active',k===view));document.querySelectorAll('.bottomnav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='categories')renderCategories();if(view==='wishlist')renderWishlist();if(view==='account'){const s=readCustomerSession();loadJumieInbox();$('accountWelcome').innerHTML=s&&s.user?'<h2>Welcome '+esc((s.user.email||'JUMlA Online Shopping customer').split('@')[0])+'!</h2><p>'+esc(s.user.email||'')+'</p>':'<h2>Welcome to JUMlA!</h2><p>Sign in to manage your account.</p>';}if(view==='cart')renderCart();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.bottomnav [data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 /* Reliable delegated Add to Cart handler for products rendered after inventory loads. */
 document.addEventListener('click',function(event){
@@ -464,6 +531,7 @@ document.addEventListener('click',function(event){
  add(button.getAttribute('data-id'));
 },true);
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-message-seller]');if(b)startJumieConversation(b.dataset.messageSeller)});
 function saveCart(){try{localStorage.setItem('jumieCart',JSON.stringify(cart));}catch(e){console.warn('Could not save cart',e);}}
 function add(id){
  const p=products.find(x=>String(x.id)===String(id));
