@@ -1,4 +1,4 @@
-const CACHE_NAME = "jumie-shell-v30";
+const CACHE_NAME = "jumie-shell-v31";
 const APP_SHELL = ["./manifest.webmanifest", "./icons/jumie-192.svg", "./icons/jumie-512.svg"];
 
 self.addEventListener("install", event => {
@@ -20,7 +20,7 @@ self.addEventListener("fetch", event => {
 
   // Always fetch dashboard pages fresh. Do not replay an older cached HTML page
   // that could bring back the removed orange browser splash.
-  if (request.mode === "navigate" {
+  if (request.mode === "navigate") {
     event.respondWith(fetch(request, { cache: "no-store" }));
     return;
   }
