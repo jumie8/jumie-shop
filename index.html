@@ -247,6 +247,28 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 #jumiaWebSplash .splash-word{color:#fff;font-size:34px;line-height:1;font-weight:800;letter-spacing:-.4px;font-family:Arial,Helvetica,sans-serif}
 #jumiaWebSplash.is-gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease}
 </style>
+
+<style>
+.seller-center{border:1px solid #f0c18f;background:#fff}
+.seller-center h2{display:flex;align-items:center;gap:8px}
+.seller-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.seller-stat{background:#fff7ef;border:1px solid #f4dfca;border-radius:9px;padding:12px}
+.seller-stat small{display:block;color:#737982;font-size:11px;margin-bottom:5px}
+.seller-stat b{font-size:19px}
+.seller-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.seller-form label{display:block;font-size:12px;font-weight:700}
+.seller-form input,.seller-form textarea{width:100%;padding:11px;border:1px solid #d9dce2;border-radius:7px;margin-top:5px}
+.seller-form .wide{grid-column:1/-1}
+.seller-form button{border:0;border-radius:7px;padding:12px;background:var(--orange);color:#fff;font-weight:800}
+.seller-pill{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800;background:#fff0d8;color:#925400}
+.seller-pill.approved{background:#e8f7ed;color:#16733a}
+.seller-pill.rejected,.seller-pill.suspended{background:#ffeded;color:#a12626}
+.seller-item{border:1px solid var(--line);border-radius:9px;padding:11px;margin:8px 0}
+.seller-item button{border:0;border-radius:6px;padding:8px 10px;margin:4px 5px 0 0;background:#f1f2f4;font-weight:700}
+.seller-item button.primary{background:var(--orange);color:white}
+@media(max-width:650px){.seller-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seller-form{grid-template-columns:1fr}.seller-form .wide{grid-column:auto}}
+</style>
+
 </head>
 <body>
 <div id="jumiaWebSplash" role="status" aria-label="JUMlA Online Shopping loading">
@@ -348,6 +370,18 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
  <div class="account-menu"><h3>Need Assistance?</h3><a href="#help">ⓘ　 Help & Support　›</a><h3>My JUMlA Account</h3><a href="#myOrders">▣　 Orders　›</a><a href="#inbox">✉　 Inbox　›</a><a href="#reviews">▤　 Ratings & Reviews　›</a><a href="#vouchers">♧　 Vouchers　›</a><button data-view="wishlist">♡　 Wishlist　›</button><a href="#sell">▣　 Follow Seller　›</a><a href="#recent">◷　 Recently Viewed　›</a></div>
 <section class="account-panel" id="account"><h2>👤 Your JUMlA Account</h2><div id="accountState">Sign in or create an account to get started.</div><form id="accountForm"><input id="accountEmail" type="email" placeholder="Email address" autocomplete="email" required><input id="accountPassword" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password" minlength="6" required><button type="button" id="accountLogin">Log In</button><button type="button" id="accountSignup" class="secondary">Create Account</button></form><p class="account-note" id="accountMessage">Use an email address you can access. Never share your password or verification code.</p></section>
 <section class="account-panel" id="myOrders"><h2>📦 My Orders</h2><div id="customerOrders"><p class="account-note">Sign in to view your orders and delivery progress.</p></div></section>
+
+<section class="account-panel seller-center" id="sellerCenterPanel" style="display:none">
+ <h2>🏪 JUMIE Seller Centre</h2>
+ <p class="account-note">Register your store, manage products, view earnings and request payouts.</p>
+ <div id="sellerCenterContent"><p class="account-note">Loading seller account…</p></div>
+</section>
+<section class="account-panel seller-center" id="adminSellerPanel" style="display:none">
+ <h2>🛠️ JUMIE Marketplace Admin</h2>
+ <p class="account-note">Approve seller applications and process payout requests. Transfer funds through your approved bank/payout provider before marking a request as paid.</p>
+ <div id="adminSellerContent"></div>
+</section>
+
 <section class="account-panel" id="adminOrdersPanel" style="display:none"><h2>🛠️ JUMlA Online Shopping Admin — Paid Orders</h2><p class="account-note">Orders shown here are restricted by Supabase admin permissions.</p><button type="button" id="refreshAdminOrders" class="secondary">Refresh orders</button><div id="adminOrdersList"><p class="account-note">Loading admin access…</p></div></section>
 </div>
 <div class="app-view" id="cartView">
@@ -506,6 +540,128 @@ async function loadCustomerOrders(){
   target.innerHTML=rows.length?rows.map(o=>'<div class="row"><span><b>'+esc(o.order_number||'JUMIE order')+'</b><br><span class="hint">'+(o.created_at?new Date(o.created_at).toLocaleDateString():'')+' · '+esc(o.status||'Pending')+' · Payment: '+esc(o.payment_status||'pending')+(o.tracking_number?' · Tracking: '+esc(o.tracking_number):'')+(o.delivered_at?' · Delivered: '+new Date(o.delivered_at).toLocaleDateString('en-NG'):'')+'</span></span><b>'+money(o.total)+'</b></div>').join(''):'<p class="account-note">You have no orders yet. Your orders will appear here after checkout.</p>';
  }catch(e){target.innerHTML='<p class="account-note">'+esc(e.message)+'</p>'}
 }
+
+async function loadSellerCenter(){
+ const panel=$('sellerCenterPanel'),target=$('sellerCenterContent');
+ if(!panel||!target)return;
+ let session;
+ try{session=await getFreshCustomerSession()}catch(e){panel.style.display='none';return}
+ if(!session?.access_token||!session?.user?.id){panel.style.display='none';return}
+ panel.style.display='block';
+ target.innerHTML='<p class="account-note">Loading your seller account…</p>';
+ const headers={apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'};
+ try{
+  const res=await fetch(URL+'/rest/v1/seller_profiles?select=id,user_id,store_name,phone,bank_name,bank_code,account_name,account_number,status,created_at&user_id=eq.'+encodeURIComponent(session.user.id)+'&limit=1',{headers,cache:'no-store'});
+  if(!res.ok)throw Error('Could not load seller profile (HTTP '+res.status+').');
+  const rows=await res.json(),profile=rows[0]||null;
+  const escVal=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const form=(p)=>'<form id="sellerProfileForm" class="seller-form">'+
+   '<label>Store name<input name="store_name" required maxlength="100" value="'+escVal(p?.store_name)+'" placeholder="Your business/store name"></label>'+
+   '<label>Phone number<input name="phone" required value="'+escVal(p?.phone)+'" placeholder="080..."></label>'+
+   '<label>Bank name<input name="bank_name" required value="'+escVal(p?.bank_name)+'" placeholder="Your Nigerian bank"></label>'+
+   '<label>Bank code (optional)<input name="bank_code" value="'+escVal(p?.bank_code)+'" placeholder="Bank code"></label>'+
+   '<label>Account name<input name="account_name" required value="'+escVal(p?.account_name)+'" placeholder="Account holder name"></label>'+
+   '<label>Account number<input name="account_number" required inputmode="numeric" maxlength="10" value="'+escVal(p?.account_number)+'" placeholder="10-digit account number"></label>'+
+   '<div class="wide"><button type="submit">'+(p?'Save store and bank details':'Apply to become a seller')+'</button></div></form>';
+  if(!profile){
+   target.innerHTML='<p class="account-note">Create your seller profile to start selling on JUMIE. Applications require admin approval before you can list products or earn payouts.</p>'+form(null)+'<p id="sellerProfileMessage" class="account-note" role="status"></p>';
+  }else{
+   target.innerHTML='<div><b>'+esc(profile.store_name)+'</b> &nbsp; <span class="seller-pill '+esc(profile.status)+'">'+esc(profile.status.toUpperCase())+'</span></div>'+
+    '<p class="account-note">Seller account created '+(profile.created_at?new Date(profile.created_at).toLocaleDateString('en-NG'):'')+'. '+(profile.status==='approved'?'Your store is approved.':'Your store must be approved by JUMIE before you can list products and withdraw earnings.')+'</p>'+
+    '<details><summary><b>Store and bank details</b></summary>'+form(profile)+'</details><p id="sellerProfileMessage" class="account-note" role="status"></p>'+
+    (profile.status==='approved'?'<div id="sellerWalletArea"><h3>💰 Your Seller Wallet</h3><p class="account-note">Loading wallet…</p></div><h3>➕ Add a product</h3><form id="sellerProductForm" class="seller-form"><label>Product name<input name="name" required maxlength="160"></label><label>Price (₦)<input name="price" type="number" min="1" step="1" required></label><label>Stock quantity<input name="stock" type="number" min="0" step="1" value="1" required></label><label>Product image URL<input name="image_url" type="url" placeholder="https://..."></label><label class="wide">Description<textarea name="description" rows="3" required></textarea></label><div class="wide"><button type="submit">Publish product</button></div></form><p id="sellerProductMessage" class="account-note" role="status"></p><h3>Your products</h3><div id="sellerProductsList" class="account-note">Loading products…</div>':'')+
+    '';
+  }
+  const profileForm=document.getElementById('sellerProfileForm');
+  profileForm?.addEventListener('submit',async e=>{
+   e.preventDefault();const button=profileForm.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Saving…';
+   const data=Object.fromEntries(new FormData(profileForm).entries());
+   try{
+    const response=await fetch(URL+'/rest/v1/seller_profiles'+(profile?'?id=eq.'+encodeURIComponent(profile.id):''),{
+     method:profile?'PATCH':'POST',
+     headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},
+     body:JSON.stringify(profile?data:{...data,user_id:session.user.id})
+    });
+    if(!response.ok)throw Error((await response.text()).slice(0,240)||'Could not save seller profile');
+    await loadSellerCenter();
+   }catch(err){const m=$('sellerProfileMessage');if(m)m.textContent=err.message;button.disabled=false;button.textContent=profile?'Save store and bank details':'Apply to become a seller'}
+  });
+  if(profile?.status==='approved'){
+   const walletArea=$('sellerWalletArea');
+   const [summaryRes,txRes,payoutRes,productsRes]=await Promise.all([
+    fetch(URL+'/rest/v1/seller_wallet_summary?select=pending_balance,available_balance,total_net_earnings,total_withdrawn&seller_id=eq.'+encodeURIComponent(profile.id),{headers,cache:'no-store'}),
+    fetch(URL+'/rest/v1/seller_wallet_transactions?select=id,transaction_type,balance_bucket,amount,description,created_at&seller_id=eq.'+encodeURIComponent(profile.id)+'&order=created_at.desc&limit=12',{headers,cache:'no-store'}),
+    fetch(URL+'/rest/v1/seller_payout_requests?select=id,amount,status,requested_at,bank_name,account_number&seller_id=eq.'+encodeURIComponent(profile.id)+'&order=requested_at.desc&limit=8',{headers,cache:'no-store'}),
+    fetch(URL+'/rest/v1/products?select=id,name,price,stock&seller_id=eq.'+encodeURIComponent(profile.id)+'&order=created_at.desc',{headers,cache:'no-store'})
+   ]);
+   const [summaryRows,txRows,payoutRows,productRows]=await Promise.all([summaryRes.json(),txRes.json(),payoutRes.json(),productsRes.json()]);
+   if(!summaryRes.ok||!txRes.ok||!payoutRes.ok||!productsRes.ok)throw Error('Could not load all seller wallet details. Please refresh.');
+   const s=summaryRows[0]||{};
+   walletArea.innerHTML='<div class="seller-grid"><div class="seller-stat"><small>Available balance</small><b>'+money(s.available_balance||0)+'</b></div><div class="seller-stat"><small>Pending balance</small><b>'+money(s.pending_balance||0)+'</b></div><div class="seller-stat"><small>Total earnings</small><b>'+money(s.total_net_earnings||0)+'</b></div><div class="seller-stat"><small>Total withdrawn</small><b>'+money(s.total_withdrawn||0)+'</b></div></div>'+
+    '<p class="account-note">Earnings become available after an order is marked delivered. JUMIE currently deducts a 5% marketplace commission. Minimum payout request: ₦1,000.</p>'+
+    '<form id="sellerPayoutForm" class="seller-form"><label>Amount to withdraw (₦)<input name="amount" type="number" min="1000" step="1" max="'+Number(s.available_balance||0)+'" required></label><div><button type="submit">Request payout</button></div></form><p id="sellerPayoutMessage" class="account-note" role="status"></p>'+
+    '<h4>Wallet activity</h4>'+(txRows.length?txRows.map(t=>'<div class="row"><span><b>'+esc(t.transaction_type.replaceAll('_',' '))+'</b><br><span class="hint">'+esc(t.description||t.balance_bucket)+' · '+new Date(t.created_at).toLocaleDateString('en-NG')+'</span></span><b>'+money(t.amount)+'</b></div>').join(''):'<p class="account-note">No wallet transactions yet.</p>')+
+    '<h4>Payout history</h4>'+(payoutRows.length?payoutRows.map(p=>'<div class="row"><span><b>'+money(p.amount)+'</b><br><span class="hint">'+esc(p.bank_name)+' · '+esc(p.account_number)+' · '+new Date(p.requested_at).toLocaleDateString('en-NG')+'</span></span><span class="seller-pill '+esc(p.status)+'">'+esc(p.status.toUpperCase())+'</span></div>').join(''):'<p class="account-note">No payout requests yet.</p>');
+   const payoutForm=$('sellerPayoutForm');
+   payoutForm?.addEventListener('submit',async e=>{
+    e.preventDefault();const btn=payoutForm.querySelector('button');btn.disabled=true;btn.textContent='Submitting…';
+    const msg=$('sellerPayoutMessage');
+    try{
+     const response=await fetch(URL+'/rest/v1/seller_payout_requests',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({seller_id:profile.id,amount:Number(new FormData(payoutForm).get('amount'))})});
+     if(!response.ok)throw Error((await response.text()).slice(0,240)||'Payout request failed');
+     msg.textContent='Payout request submitted. Your available balance has been reserved while JUMIE reviews it.';
+     await loadSellerCenter();
+    }catch(err){msg.textContent=err.message;btn.disabled=false;btn.textContent='Request payout'}
+   });
+   const productForm=$('sellerProductForm');
+   productForm?.addEventListener('submit',async e=>{
+    e.preventDefault();const btn=productForm.querySelector('button');btn.disabled=true;btn.textContent='Publishing…';
+    const data=Object.fromEntries(new FormData(productForm).entries());data.price=Number(data.price);data.stock=Number(data.stock);data.seller_id=profile.id;
+    try{
+     const response=await fetch(URL+'/rest/v1/products',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(data)});
+     if(!response.ok)throw Error((await response.text()).slice(0,240)||'Could not publish product');
+     $('sellerProductMessage').textContent='Product published successfully.';
+     productForm.reset();await loadSellerCenter();
+    }catch(err){$('sellerProductMessage').textContent=err.message;btn.disabled=false;btn.textContent='Publish product'}
+   });
+   const list=$('sellerProductsList');
+   list.innerHTML=productRows.length?productRows.map(p=>'<div class="row"><span><b>'+esc(p.name)+'</b><br><span class="hint">'+money(p.price)+' · Stock: '+esc(p.stock)+'</span></span></div>').join(''):'No products listed yet.';
+  }
+  await loadAdminSellerPanel(session);
+ }catch(e){target.innerHTML='<p class="account-note">'+esc(e.message)+'</p>'}
+}
+async function loadAdminSellerPanel(session){
+ const panel=$('adminSellerPanel'),target=$('adminSellerContent');if(!panel||!target)return;
+ try{
+  const check=await fetch(URL+'/rest/v1/rpc/is_jumie_admin',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:'{}',cache:'no-store'});
+  if(!check.ok||await check.json()!==true){panel.style.display='none';return}
+  panel.style.display='block';
+  const [sellerRes,payoutRes]=await Promise.all([
+   fetch(URL+'/rest/v1/seller_profiles?select=id,store_name,phone,status,created_at&status=eq.pending&order=created_at.asc',{headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'},cache:'no-store'}),
+   fetch(URL+'/rest/v1/seller_payout_requests?select=id,seller_id,amount,bank_name,account_name,account_number,status,requested_at,seller_profiles(store_name)&status=in.(pending,processing)&order=requested_at.asc',{headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'},cache:'no-store'})
+  ]);
+  if(!sellerRes.ok||!payoutRes.ok)throw Error('Could not load seller administration queue.');
+  const sellers=await sellerRes.json(),payouts=await payoutRes.json();
+  target.innerHTML='<h3>Seller applications ('+sellers.length+')</h3>'+(sellers.length?sellers.map(s=>'<div class="seller-item"><b>'+esc(s.store_name)+'</b><p class="hint">'+esc(s.phone||'No phone')+' · Applied '+new Date(s.created_at).toLocaleDateString('en-NG')+'</p><button class="primary" data-approve-seller="'+esc(s.id)+'">Approve seller</button><button data-reject-seller="'+esc(s.id)+'">Reject</button></div>').join(''):'<p class="account-note">No pending seller applications.</p>')+
+   '<h3>Payout requests ('+payouts.length+')</h3>'+(payouts.length?payouts.map(p=>'<div class="seller-item"><b>'+esc(p.seller_profiles?.store_name||'Seller')+' — '+money(p.amount)+'</b><p class="hint">'+esc(p.bank_name)+' · '+esc(p.account_name)+' · '+esc(p.account_number)+' · '+new Date(p.requested_at).toLocaleDateString('en-NG')+'</p><button class="primary" data-pay-payout="'+esc(p.id)+'">Mark paid after bank transfer</button><button data-reject-payout="'+esc(p.id)+'">Reject and refund wallet</button></div>').join(''):'<p class="account-note">No pending payout requests.</p>')+
+   '<p class="account-note">Important: make the bank transfer first, then mark the request paid. Rejection automatically returns the reserved amount to the seller wallet.</p>';
+  target.querySelectorAll('[data-approve-seller],[data-reject-seller]').forEach(btn=>btn.addEventListener('click',async()=>{
+   const id=btn.dataset.approveSeller||btn.dataset.rejectSeller,status=btn.dataset.approveSeller?'approved':'rejected';
+   if(!confirm((status==='approved'?'Approve':'Reject')+' this seller?'))return;btn.disabled=true;
+   const response=await fetch(URL+'/rest/v1/seller_profiles?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status})});
+   if(!response.ok){alert('Could not update seller status: '+(await response.text()).slice(0,180));btn.disabled=false;return}
+   await loadAdminSellerPanel(session);
+  }));
+  target.querySelectorAll('[data-pay-payout],[data-reject-payout]').forEach(btn=>btn.addEventListener('click',async()=>{
+   const id=btn.dataset.payPayout||btn.dataset.rejectPayout,status=btn.dataset.payPayout?'paid':'rejected';
+   if(!confirm(status==='paid'?'Confirm that you have already transferred this money to the seller?':'Reject this payout and return the money to the seller wallet?'))return;btn.disabled=true;
+   const response=await fetch(URL+'/rest/v1/seller_payout_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status})});
+   if(!response.ok){alert('Could not update payout: '+(await response.text()).slice(0,180));btn.disabled=false;return}
+   await loadAdminSellerPanel(session);
+  }));
+ }catch(e){panel.style.display='block';target.innerHTML='<p class="account-note">'+esc(e.message)+'</p>'}
+}
+
 async function loadAdminOrders(){
  const panel=$('adminOrdersPanel'),target=$('adminOrdersList');
  if(!panel||!target)return;
@@ -555,8 +711,8 @@ document.addEventListener('click',async e=>{
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='refreshAdminOrders')loadAdminOrders()});
 function showCustomer(){
  const s=readCustomerSession(),state=$('accountState'),form=$('accountForm');
- if(s&&s.user){loadAdminOrders();state.innerHTML='<b>Signed in as '+esc(s.user.email||'JUMlA Online Shopping customer')+'</b>';form.style.display='none';$('accountMessage').textContent='You are signed in. Your orders are available below.';let b=document.getElementById('accountLogout');if(!b){b=document.createElement('button');b.id='accountLogout';b.textContent='Log Out';b.onclick=()=>{localStorage.removeItem(AUTH_STORE);showCustomer();$('accountMessage').textContent='You have been signed out.'};state.appendChild(b)}loadCustomerOrders()}
- else{$('adminOrdersPanel').style.display='none';state.textContent='Sign in or create an account to get started.';form.style.display='flex';let b=document.getElementById('accountLogout');if(b)b.remove();loadCustomerOrders()}
+ if(s&&s.user){loadAdminOrders();loadSellerCenter();state.innerHTML='<b>Signed in as '+esc(s.user.email||'JUMlA Online Shopping customer')+'</b>';form.style.display='none';$('accountMessage').textContent='You are signed in. Your orders are available below.';let b=document.getElementById('accountLogout');if(!b){b=document.createElement('button');b.id='accountLogout';b.textContent='Log Out';b.onclick=()=>{localStorage.removeItem(AUTH_STORE);showCustomer();$('accountMessage').textContent='You have been signed out.'};state.appendChild(b)}loadCustomerOrders()}
+ else{$('adminOrdersPanel').style.display='none';$('sellerCenterPanel').style.display='none';$('adminSellerPanel').style.display='none';state.textContent='Sign in or create an account to get started.';form.style.display='flex';let b=document.getElementById('accountLogout');if(b)b.remove();loadCustomerOrders()}
 }
 async function customerAuth(mode){
  const email=$('accountEmail').value.trim(),password=$('accountPassword').value;
