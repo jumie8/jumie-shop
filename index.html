@@ -655,35 +655,51 @@ async function loadSellerCenter(){
 async function loadAdminSellerPanel(session){
  const panel=$('adminSellerPanel'),target=$('adminSellerContent');if(!panel||!target)return;
  try{
-  const check=await fetch(URL+'/rest/v1/rpc/is_jumie_admin',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:'{}',cache:'no-store'});
+  const authHeaders={apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'};
+  const check=await fetch(URL+'/rest/v1/rpc/is_jumie_admin',{method:'POST',headers:{...authHeaders,'Content-Type':'application/json'},body:'{}',cache:'no-store'});
   if(!check.ok||await check.json()!==true){panel.style.display='none';return}
   panel.style.display='block';
-  const [sellerRes,payoutRes]=await Promise.all([
-   fetch(URL+'/rest/v1/seller_profiles?select=id,store_name,phone,status,created_at&status=eq.pending&order=created_at.asc',{headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'},cache:'no-store'}),
-   fetch(URL+'/rest/v1/seller_payout_requests?select=id,seller_id,amount,bank_name,account_name,account_number,status,requested_at,seller_profiles(store_name)&status=in.(pending,processing)&order=requested_at.asc',{headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'},cache:'no-store'})
+  const [sellerRes,payoutRes,ordersRes]=await Promise.all([
+   fetch(URL+'/rest/v1/seller_profiles?select=id,store_name,phone,status,created_at&order=created_at.desc',{headers:authHeaders,cache:'no-store'}),
+   fetch(URL+'/rest/v1/seller_payout_requests?select=id,seller_id,amount,bank_name,account_name,account_number,status,requested_at,seller_profiles(store_name)&status=in.(pending,processing)&order=requested_at.asc',{headers:authHeaders,cache:'no-store'}),
+   fetch(URL+'/rest/v1/orders?select=id,order_number,customer_name,phone,total,currency,paid_at,created_at,order_items(seller_id,product_name,quantity,subtotal)&payment_status=eq.paid&order=paid_at.desc.nullslast,created_at.desc&limit=150',{headers:authHeaders,cache:'no-store'})
   ]);
-  if(!sellerRes.ok||!payoutRes.ok)throw Error('Could not load seller administration queue.');
-  const sellers=await sellerRes.json(),payouts=await payoutRes.json();
-  target.innerHTML='<h3>Seller applications ('+sellers.length+')</h3>'+(sellers.length?sellers.map(s=>'<div class="seller-item"><b>'+esc(s.store_name)+'</b><p class="hint">'+esc(s.phone||'No phone')+' · Applied '+new Date(s.created_at).toLocaleDateString('en-NG')+'</p><button class="primary" data-approve-seller="'+esc(s.id)+'">Approve seller</button><button data-reject-seller="'+esc(s.id)+'">Reject</button></div>').join(''):'<p class="account-note">No pending seller applications.</p>')+
+  if(!sellerRes.ok||!payoutRes.ok||!ordersRes.ok)throw Error('Could not load seller and customer purchase records.');
+  const sellers=await sellerRes.json(),payouts=await payoutRes.json(),orders=await ordersRes.json();
+  const pendingSellers=sellers.filter(s=>s.status==='pending');
+  const sellerById=Object.fromEntries(sellers.map(s=>[s.id,s]));
+  const salesBySeller={};
+  orders.forEach(order=>(order.order_items||[]).forEach(item=>{
+   if(!item.seller_id)return;
+   (salesBySeller[item.seller_id] ||= []).push({order,item});
+  }));
+  const sellerDirectory=sellers.length?sellers.map(s=>{
+   const sales=salesBySeller[s.id]||[];
+   const purchaseRows=sales.length?sales.map(({order,item})=>'<div class="row"><span><b>'+esc(item.product_name||'Product')+' × '+esc(item.quantity)+'</b><br><span class="hint">Customer: '+esc(order.customer_name||'Customer')+' · '+esc(order.phone||'No customer phone')+'<br>Order: '+esc(order.order_number||order.id)+' · '+new Date(order.paid_at||order.created_at).toLocaleDateString('en-NG')+'</span></span><b>'+money(item.subtotal||0)+'</b></div>').join(''):'<p class="account-note">No paid customer purchases recorded for this seller yet.</p>';
+   return '<details class="seller-item"><summary><b>'+esc(s.store_name)+'</b> · '+esc(String(s.status||'').toUpperCase())+'</summary><p class="hint">Seller phone: <a href="tel:'+esc(s.phone||'')+'">'+esc(s.phone||'Not provided')+'</a></p><p class="hint">Paid product line items: '+sales.length+'</p><h4>Customers who bought from this seller</h4>'+purchaseRows+'</details>';
+  }).join(''):'<p class="account-note">No seller accounts found.</p>';
+  const unassigned=orders.flatMap(order=>(order.order_items||[]).filter(item=>!item.seller_id).map(item=>({order,item})));
+  target.innerHTML='<h3>Seller applications ('+pendingSellers.length+')</h3>'+(pendingSellers.length?pendingSellers.map(s=>'<div class="seller-item"><b>'+esc(s.store_name)+'</b><p class="hint">'+esc(s.phone||'No phone')+' · Applied '+new Date(s.created_at).toLocaleDateString('en-NG')+'</p><button class="primary" data-approve-seller="'+esc(s.id)+'">Approve seller</button><button data-reject-seller="'+esc(s.id)+'">Reject</button></div>').join(''):'<p class="account-note">No pending seller applications.</p>')+
+   '<h3>Seller directory and customer purchases ('+sellers.length+')</h3><p class="account-note">Seller phone numbers and customers from paid orders are shown below.</p>'+sellerDirectory+
+   (unassigned.length?'<p class="account-note">'+unassigned.length+' paid order item(s) do not have a seller recorded. Older orders created before seller tracking may appear here.</p>':'')+
    '<h3>Payout requests ('+payouts.length+')</h3>'+(payouts.length?payouts.map(p=>'<div class="seller-item"><b>'+esc(p.seller_profiles?.store_name||'Seller')+' — '+money(p.amount)+'</b><p class="hint">'+esc(p.bank_name)+' · '+esc(p.account_name)+' · '+esc(p.account_number)+' · '+new Date(p.requested_at).toLocaleDateString('en-NG')+'</p><button class="primary" data-pay-payout="'+esc(p.id)+'">Mark paid after bank transfer</button><button data-reject-payout="'+esc(p.id)+'">Reject and refund wallet</button></div>').join(''):'<p class="account-note">No pending payout requests.</p>')+
    '<p class="account-note">Important: make the bank transfer first, then mark the request paid. Rejection automatically returns the reserved amount to the seller wallet.</p>';
   target.querySelectorAll('[data-approve-seller],[data-reject-seller]').forEach(btn=>btn.addEventListener('click',async()=>{
    const id=btn.dataset.approveSeller||btn.dataset.rejectSeller,status=btn.dataset.approveSeller?'approved':'rejected';
    if(!confirm((status==='approved'?'Approve':'Reject')+' this seller?'))return;btn.disabled=true;
-   const response=await fetch(URL+'/rest/v1/seller_profiles?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status})});
+   const response=await fetch(URL+'/rest/v1/seller_profiles?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{...authHeaders,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status})});
    if(!response.ok){alert('Could not update seller status: '+(await response.text()).slice(0,180));btn.disabled=false;return}
    await loadAdminSellerPanel(session);
   }));
   target.querySelectorAll('[data-pay-payout],[data-reject-payout]').forEach(btn=>btn.addEventListener('click',async()=>{
    const id=btn.dataset.payPayout||btn.dataset.rejectPayout,status=btn.dataset.payPayout?'paid':'rejected';
    if(!confirm(status==='paid'?'Confirm that you have already transferred this money to the seller?':'Reject this payout and return the money to the seller wallet?'))return;btn.disabled=true;
-   const response=await fetch(URL+'/rest/v1/seller_payout_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status})});
+   const response=await fetch(URL+'/rest/v1/seller_payout_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{...authHeaders,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status})});
    if(!response.ok){alert('Could not update payout: '+(await response.text()).slice(0,180));btn.disabled=false;return}
    await loadAdminSellerPanel(session);
   }));
  }catch(e){panel.style.display='block';target.innerHTML='<p class="account-note">'+esc(e.message)+'</p>'}
 }
-
 async function loadAdminOrders(){
  const panel=$('adminOrdersPanel'),target=$('adminOrdersList');
  if(!panel||!target)return;
