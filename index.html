@@ -551,7 +551,7 @@ async function loadSellerCenter(){
  target.innerHTML='<p class="account-note">Loading your seller account…</p>';
  const headers={apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'};
  try{
-  const res=await fetch(URL+'/rest/v1/seller_profiles?select=id,user_id,store_name,phone,bank_name,bank_code,account_name,account_number,status,created_at&user_id=eq.'+encodeURIComponent(session.user.id)+'&limit=1',{headers,cache:'no-store'});
+  const res=await fetch(URL+'/rest/v1/seller_profiles?select=id,user_id,store_name,phone,bank_name,account_name,account_number,status,created_at&user_id=eq.'+encodeURIComponent(session.user.id)+'&limit=1',{headers,cache:'no-store'});
   if(!res.ok)throw Error('Could not load seller profile (HTTP '+res.status+').');
   const rows=await res.json(),profile=rows[0]||null;
   const escVal=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
