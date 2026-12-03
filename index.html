@@ -240,12 +240,54 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 
 
 
-/* JUMlA browser opening screen: stable centered logo, no shaking animation. */
+/* JUMIE browser opening screen: stable centered logo, no shaking animation. */
 #jumiaWebSplash{position:fixed;inset:0;z-index:999999;background:#f68b1f;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;opacity:1;visibility:visible}
 #jumiaWebSplash .splash-emblem{width:110px;height:110px;min-width:110px;min-height:110px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 #jumiaWebSplash .splash-emblem svg{width:86px;height:86px;display:block}
 #jumiaWebSplash .splash-word{color:#fff;font-size:34px;line-height:1;font-weight:800;letter-spacing:-.4px;font-family:Arial,Helvetica,sans-serif}
 #jumiaWebSplash.is-gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease}
+
+/* JUMIE professional storefront refinement */
+:root{--orange:#f68b1f;--deep:#e66b00;--ink:#24262b;--muted:#707782;--bg:#f5f6f8;--line:#e7e9ee;--green:#168b45;--radius:12px}
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f5f6f8}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f6a44e;outline-offset:2px}
+.jumie-main-header{box-shadow:0 3px 16px #17202b0d}
+.jumie-head-inner{min-height:74px}
+.logo strong{color:#282a2e;letter-spacing:-1.4px}
+.logo .mark{box-shadow:0 4px 12px #f68b1f45}
+.jumie-nav>div{gap:30px}
+.jumie-nav a{transition:color .15s}
+.jumie-nav a:hover{color:var(--deep)}
+main{max-width:1360px}
+.jumie-home-hero{gap:15px}
+.jumie-sidecats,.jumie-right-card,.jumie-banner-carousel{box-shadow:0 5px 20px #2027330a}
+.jumie-sidecats button{border-radius:0;transition:background .15s,padding .15s}
+.jumie-sidecats button:hover{padding-left:17px}
+.jumie-banner-slide{background-size:cover}
+.product{border:1px solid #e9eaee;border-radius:12px;box-shadow:0 2px 8px #20273306;transition:transform .18s,box-shadow .18s,border-color .18s}
+.product:hover{transform:translateY(-3px);border-color:#f2c18e;box-shadow:0 10px 26px #20273312}
+.product img{display:block;object-fit:contain}
+.product .info h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.product .add,.jumie-flash-add,.checkout,.primary-action{transition:filter .15s,transform .15s}
+.product .add:hover,.jumie-flash-add:hover,.checkout:hover,.primary-action:hover{filter:brightness(.96);transform:translateY(-1px)}
+.account-panel,.cart,.panel{box-shadow:0 2px 12px #20273306}
+.account-panel input,.account-panel textarea,.delivery input,.delivery textarea,.delivery select{transition:border-color .15s,box-shadow .15s}
+.account-panel input:focus,.account-panel textarea:focus,.delivery input:focus,.delivery textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f68b1f20;outline:none}
+.jumie-flash{box-shadow:0 8px 24px #bd17451c}
+.jumie-hot-card{border-radius:12px;overflow:hidden}
+.account-menu a,.account-shortcuts a{transition:background .15s,color .15s}
+.account-menu a:hover,.account-shortcuts a:hover{background:#fff5eb;color:#b95000}
+.empty-state{border-radius:14px}
+.status{border:1px solid #e8e9ed;background:#fff}
+@media(max-width:650px){
+ .jumie-head-inner{min-height:unset}
+ .jumie-banner-carousel{box-shadow:none}
+ .product{border-radius:10px}
+ .product img,.placeholder{background:#fff}
+ .account-panel{border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 
 <style>
@@ -271,9 +313,9 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 
 </head>
 <body>
-<div id="jumiaWebSplash" role="status" aria-label="JUMlA Online Shopping loading">
+<div id="jumiaWebSplash" role="status" aria-label="JUMIE Online Shopping loading">
   <div class="splash-emblem" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path fill="#f68b1f" d="M60 5 74.7 35.2 108 40.1 84 63.5 89.7 96.7 60 81 30.3 96.7 36 63.5 12 40.1 45.3 35.2Z"/></svg></div>
-  <div class="splash-word">JUMlA</div>
+  <div class="splash-word">JUMIE</div>
 </div>
 <script>
 (function(){
@@ -307,16 +349,16 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 
 
 
-<div class="jumie-utility"><span>Welcome to JUMlA Online Shopping</span><span><a href="#help">Help Centre</a>　<a href="#account">My Account</a>　<a href="#sell">Sell on JUMlA</a></span></div>
+<div class="jumie-utility"><span>Welcome to JUMIE Online Shopping</span><span><a href="#help">Help Centre</a>　<a href="#account">My Account</a>　<a href="#sell">Sell on JUMIE</a></span></div>
 <header class="jumie-main-header"><div class="jumie-head-inner">
 <button class="jumie-menu-toggle" id="jumieMenuOpen" aria-label="Open categories">☰</button>
-<a class="logo" href="#"><span class="mark">J</span><span><strong>JUMIA</strong><small>SHOP SMART • LIVE BETTER</small></span></a>
+<a class="logo" href="#"><span class="mark">J</span><span><strong>JUMIE</strong><small>SHOP SMART • LIVE BETTER</small></span></a>
 <form class="search" id="searchForm"><input id="search" type="search" placeholder="Search for products, brands and more" aria-label="Search products"><button type="submit">SEARCH</button></form>
 <button class="headlink" onclick="showView('account')"><span>♙</span> <i>Account</i></button>
 
 <button class="headlink" onclick="showView('cart')"><span>🛒</span> <i>Cart</i> <b id="count">0</b></button>
 </div></header>
-<nav class="jumie-nav"><div><a href="#categories">☰ All Categories</a><a href="#flash">⚡ Flash Deals</a><a href="#products">Top Products</a><a href="#benefits">Why Shop JUMlA</a></div></nav>
+<nav class="jumie-nav"><div><a href="#categories">☰ All Categories</a><a href="#flash">⚡ Flash Deals</a><a href="#products">Top Products</a><a href="#benefits">Why Shop JUMIE</a></div></nav>
 <div class="jumie-drawer" id="jumieDrawer"><div class="jumie-drawer-box"><div class="jumie-drawer-top"><b>Shop by Category</b><button id="jumieMenuClose" aria-label="Close">×</button></div><button data-category="phones">📱 Phones & Tablets</button><button data-category="fashion">👗 Fashion & Clothing</button><button data-category="beauty">💄 Beauty & Personal Care</button><button data-category="home">🏠 Home & Kitchen</button><button data-category="electronics">💻 Electronics</button><button data-category="all">🛍️ All Products</button></div></div>
 <main><div class="app-view active" id="homeView">
 <section class="jumie-home-hero">
@@ -330,13 +372,13 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 <button data-category="all">👟 Shoes & Bags <span>›</span></button>
 </aside>
 <div class="jumie-banner-carousel" id="jumieBanner">
-<div class="jumie-banner-slide active"><div class="jumie-banner-copy"><small>WELCOME TO JUMlA Online Shopping</small><h1>BIG DEALS.<br>BETTER PRICES.</h1><p>Discover amazing products for everyday living.</p><a href="#products">Shop Now　→</a></div><div class="jumie-banner-art">🛍️</div></div>
+<div class="jumie-banner-slide active"><div class="jumie-banner-copy"><small>WELCOME TO JUMIE Online Shopping</small><h1>BIG DEALS.<br>BETTER PRICES.</h1><p>Discover amazing products for everyday living.</p><a href="#products">Shop Now　→</a></div><div class="jumie-banner-art">🛍️</div></div>
 <div class="jumie-banner-slide"><div class="jumie-banner-copy"><small>TECHNOLOGY DEALS</small><h1>UPGRADE<br>YOUR TECH</h1><p>Explore phones, computers and electronics.</p><a href="#products">Shop Electronics　→</a></div><div class="jumie-banner-art">📱</div></div>
 <div class="jumie-banner-slide"><div class="jumie-banner-copy"><small>FASHION COLLECTION</small><h1>STYLE THAT<br>STANDS OUT</h1><p>Find your next favourite fashion pieces.</p><a href="#products">Explore Fashion　→</a></div><div class="jumie-banner-art">👟</div></div>
 <button class="jumie-banner-prev" id="jumieBannerPrev" aria-label="Previous banner">‹</button><button class="jumie-banner-next" id="jumieBannerNext" aria-label="Next banner">›</button>
 <div class="jumie-banner-dots" id="jumieBannerDots"><button class="active"></button><button></button><button></button></div>
 </div>
-<aside class="jumie-right-promos"><a href="#flash" class="jumie-right-card orange"><small>JUMLA SPECIAL OFFERS</small><b>DEALS YOU<br>WILL LOVE</b><span>Shop selected products →</span></a><a href="#account" class="jumie-right-card dark"><small>GROW YOUR BUSINESS</small><b>SELL ON<br>JUMlA</b><span>Reach more customers →</span></a></aside>
+<aside class="jumie-right-promos"><a href="#flash" class="jumie-right-card orange"><small>JUMLA SPECIAL OFFERS</small><b>DEALS YOU<br>WILL LOVE</b><span>Shop selected products →</span></a><a href="#account" class="jumie-right-card dark"><small>GROW YOUR BUSINESS</small><b>SELL ON<br>JUMIE</b><span>Reach more customers →</span></a></aside>
 </section>
 <section class="quickcats" aria-label="Popular categories">
 <button data-category="all" class="active">All products</button><button data-category="phones">Phones</button><button data-category="fashion">Fashion</button><button data-category="electronics">Electronics</button><button data-category="home">Home</button><button data-category="beauty">Beauty</button><button data-view="wishlist">♡ My Wishlist</button>
@@ -344,16 +386,16 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 
 <section class="promo-tiles"><div class="tile"><div><b>GREAT FINDS</b><small>Shop everyday essentials</small></div><span>🎁</span></div><div class="tile"><div><b>SHOP WITH EASE</b><small>Secure online checkout</small></div><span>🔒</span></div><div class="tile"><div><b>JUMLA PICKS</b><small>Discover popular products</small></div><span>🛍️</span></div></section>
 
-<section class="section"><div class="sectionhead"><h2>🔥 Popular picks</h2><a href="#products">SHOP ALL　›</a></div><div class="status" id="status">Loading JUMlA products…</div>
+<section class="section"><div class="sectionhead"><h2>🔥 Popular picks</h2><a href="#products">SHOP ALL　›</a></div><div class="status" id="status">Loading JUMIE products…</div>
 <div class="product-toolbar"><div class="product-filters"><button class="active" data-category="all">All products</button><button data-category="phones">Phones</button><button data-category="fashion">Fashion</button><button data-category="electronics">Electronics</button><button data-category="home">Home</button><button data-category="beauty">Beauty</button><button data-view="wishlist">♡ My Wishlist</button></div><select id="productSort" aria-label="Sort products"><option value="recommended">Recommended</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="name">Name: A to Z</option></select></div>
 <section class="products" id="products"></section>
 <section class="jumie-flash section" id="flash">
  <div class="jumie-flash-head"><div><span class="jumie-flash-kicker">DON'T MISS OUT</span><h2>⚡ Flash Sales</h2><div class="jumie-flash-timer">Today's deals refresh in <b id="jumieFlashTimer">00h : 00m : 00s</b></div></div><a href="#flashProducts">See All　→</a></div>
  <div class="jumie-flash-track" id="flashProducts"><div class="jumie-flash-loading">Loading today's deals…</div></div>
 </section></section>
-<section class="jumie-hot section" id="hotDeals"><div class="jumie-hot-head"><div><h2>Hot deals right now</h2><p>Shop great finds from JUMlA Online Shopping</p></div><a href="#hotDealProducts">→</a></div><div class="jumie-hot-track" id="hotDealProducts"><div class="jumie-flash-loading">Loading deals…</div></div></section>
+<section class="jumie-hot section" id="hotDeals"><div class="jumie-hot-head"><div><h2>Hot deals right now</h2><p>Shop great finds from JUMIE Online Shopping</p></div><a href="#hotDealProducts">→</a></div><div class="jumie-hot-track" id="hotDealProducts"><div class="jumie-flash-loading">Loading deals…</div></div></section>
 <a class="jumie-second-chance" href="#products"><div><b>JUMLA SECOND CHANCE</b><strong>Great products, better prices</strong><small>Discover selected deals and everyday essentials</small><span>Explore deals →</span></div><div class="second-chance-art">🎁</div></a>
-<section class="section panel"><div class="sectionhead"><h2>✨ Why shop with JUMlA?</h2></div><div class="benefits" id="benefits"><div>🚚 Delivery across Nigeria<small>Enter your address at checkout</small></div><div>🔒 Secure payments<small>Checkout powered by Flutterwave</small></div><div>💬 Customer care<small>We’re here to help</small></div></div></section>
+<section class="section panel"><div class="sectionhead"><h2>✨ Why shop with JUMIE?</h2></div><div class="benefits" id="benefits"><div>🚚 Delivery across Nigeria<small>Enter your address at checkout</small></div><div>🔒 Secure payments<small>Checkout powered by Flutterwave</small></div><div>💬 Customer care<small>We’re here to help</small></div></div></section>
 </div>
 <section class="app-view" id="categoriesView">
  <div class="mobile-page-title"><h1>Categories</h1><p>Browse products by department</p></div>
@@ -367,8 +409,8 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 <div class="app-view" id="accountView">
  <div class="account-welcome" id="accountWelcome"></div>
  <div class="account-shortcuts"><a href="#help" id="liveChatLink">▣　Live Chat</a><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div>
- <div class="account-menu"><h3>Need Assistance?</h3><a href="#help">ⓘ　 Help & Support　›</a><h3>My JUMlA Account</h3><a href="#myOrders">▣　 Orders　›</a><a href="#inbox">✉　 Inbox　›</a><a href="#reviews">▤　 Ratings & Reviews　›</a><a href="#vouchers">♧　 Vouchers　›</a><button data-view="wishlist">♡　 Wishlist　›</button><a href="#sellerCenterPanel">🏪　 Seller Centre　›</a><a href="#recent">◷　 Recently Viewed　›</a></div>
-<section class="account-panel" id="account"><h2>👤 Your JUMlA Account</h2><div id="accountState">Sign in or create an account to get started.</div><form id="accountForm"><input id="accountEmail" type="email" placeholder="Email address" autocomplete="email" required><input id="accountPassword" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password" minlength="6" required><button type="button" id="accountLogin">Log In</button><button type="button" id="accountSignup" class="secondary">Create Account</button></form><p class="account-note" id="accountMessage">Use an email address you can access. Never share your password or verification code.</p></section>
+ <div class="account-menu"><h3>Need Assistance?</h3><a href="#help">ⓘ　 Help & Support　›</a><h3>My JUMIE Account</h3><a href="#myOrders">▣　 Orders　›</a><a href="#inbox">✉　 Inbox　›</a><a href="#reviews">▤　 Ratings & Reviews　›</a><a href="#vouchers">♧　 Vouchers　›</a><button data-view="wishlist">♡　 Wishlist　›</button><a href="#sellerCenterPanel">🏪　 Seller Centre　›</a><a href="#recent">◷　 Recently Viewed　›</a></div>
+<section class="account-panel" id="account"><h2>👤 Your JUMIE Account</h2><div id="accountState">Sign in or create an account to get started.</div><form id="accountForm"><input id="accountEmail" type="email" placeholder="Email address" autocomplete="email" required><input id="accountPassword" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password" minlength="6" required><button type="button" id="accountLogin">Log In</button><button type="button" id="accountSignup" class="secondary">Create Account</button></form><p class="account-note" id="accountMessage">Use an email address you can access. Never share your password or verification code.</p></section>
 <section class="account-panel" id="myOrders"><h2>📦 My Orders</h2><div id="customerOrders"><p class="account-note">Sign in to view your orders and delivery progress.</p></div></section>
 <section class="account-panel" id="inbox"><h2>✉️ Inbox</h2><div id="jumieInbox"><p class="account-note">Sign in to view messages from buyers and sellers.</p></div></section><section class="account-panel" id="help"><h2>💬 Live Chat with JUMIE Support</h2><p class="account-note">Need help with an order, payment or account? Send our support team a message.</p><div id="jumieCustomerSupport"><p class="account-note">Sign in to start a live chat with JUMIE.</p></div></section>
 
@@ -385,11 +427,11 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 </section>
 
 <section class="account-panel" id="jumieSupportPanel" style="display:none"><h2>💬 JUMIE Live Chat — Admin</h2><p class="account-note">Reply to customer support messages here.</p><button type="button" id="refreshSupportAdmin" class="secondary">Refresh chats</button><div id="jumieSupportAdminList"><p class="account-note">Loading support chats…</p></div></section>
-<section class="account-panel" id="adminOrdersPanel" style="display:none"><h2>🛠️ JUMlA Online Shopping Admin — Paid Orders</h2><p class="account-note">Orders shown here are restricted by Supabase admin permissions.</p><button type="button" id="refreshAdminOrders" class="secondary">Refresh orders</button><div id="adminOrdersList"><p class="account-note">Loading admin access…</p></div></section>
+<section class="account-panel" id="adminOrdersPanel" style="display:none"><h2>🛠️ JUMIE Online Shopping Admin — Paid Orders</h2><p class="account-note">Orders shown here are restricted by Supabase admin permissions.</p><button type="button" id="refreshAdminOrders" class="secondary">Refresh orders</button><div id="adminOrdersList"><p class="account-note">Loading admin access…</p></div></section>
 </div>
 <div class="app-view" id="cartView">
 <section class="cart" id="cart"><div class="cart-topbar"><button type="button" data-view="home">←</button><h1>Cart</h1></div><div id="items">Your cart is empty.</div><p class="cart-total-row"><b>Total: <span id="total">₦0</span></b></p><button type="button" class="checkout cart-inline-checkout" id="cartInlineCheckout">Continue to checkout</button>
-<div class="bank-payment"><b>🔒 Secure payment:</b> Your payment is processed on Flutterwave’s secure checkout. JUMlA Online Shopping never asks for your card PIN, OTP or banking password.</div>
+<div class="bank-payment"><b>🔒 Secure payment:</b> Your payment is processed on Flutterwave’s secure checkout. JUMIE Online Shopping never asks for your card PIN, OTP or banking password.</div>
 <form id="flutterwaveForm" class="delivery" style="display:none">
 <h2 class="payment-page-title">Select Payment</h2>
 <section class="payment-summary"><h3>Order summary</h3><div><span>Items total</span><b id="fwItemsTotal">₦0</b></div><div><span>Delivery fees</span><b>Calculated during order processing</b></div><div class="payment-grand-total"><span>Total</span><b id="fwGrandTotal">₦0</b></div></section>
@@ -400,7 +442,7 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 <label for="fwCustomerState">State</label><input id="fwCustomerState" type="text" autocomplete="address-level1" placeholder="Your state" required>
 <label for="fwCustomerCity">City / town</label><input id="fwCustomerCity" type="text" autocomplete="address-level2" placeholder="Your city or town" required>
 <label for="fwCustomerAddress">Full delivery address</label><textarea id="fwCustomerAddress" autocomplete="street-address" placeholder="House number, street, area and delivery instructions" rows="3" required></textarea>
-<section class="payment-method-panel"><h3>Payment Method</h3><p class="payment-prepay">Pre-pay now</p><label class="payment-choice"><input type="radio" name="jumiePaymentMethod" value="flutterwave" checked><span class="payment-radio"></span><span><b>Pay with Cards, Bank Transfer or USSD</b><small>You’ll be redirected to Flutterwave’s secure checkout to choose an available payment method.</small></span><span class="payment-shield">🛡️</span></label><div class="payment-credit"><b>JUMlA Online Shopping credit balance</b><strong>₦0</strong></div><div class="payment-accepted"><b>Secure payment powered by Flutterwave</b><p>Available methods are shown by Flutterwave at checkout. Availability can depend on your account and transaction.</p></div></section>
+<section class="payment-method-panel"><h3>Payment Method</h3><p class="payment-prepay">Pre-pay now</p><label class="payment-choice"><input type="radio" name="jumiePaymentMethod" value="flutterwave" checked><span class="payment-radio"></span><span><b>Pay with Cards, Bank Transfer or USSD</b><small>You’ll be redirected to Flutterwave’s secure checkout to choose an available payment method.</small></span><span class="payment-shield">🛡️</span></label><div class="payment-credit"><b>JUMIE Online Shopping credit balance</b><strong>₦0</strong></div><div class="payment-accepted"><b>Secure payment powered by Flutterwave</b><p>Available methods are shown by Flutterwave at checkout. Availability can depend on your account and transaction.</p></div></section>
 <button id="fwPayButton" type="submit" class="checkout">Confirm Payment Method</button><p id="fwMessage" class="hint" role="status"></p></form>
 <p class="hint">Never share your PIN or OTP with anyone.</p></section>
 </div>
@@ -412,13 +454,13 @@ footer{background:#252525;color:#eee;text-align:center;padding:25px 15px;font-si
 <button data-view="wishlist"><span>♡</span>Wishlist</button>
 <button data-view="account"><span>♙</span>Account</button>
 </nav>
-<footer>© <span id="year"></span> JUMlA Online Shopping. Shop Smart • Live Better.</footer>
+<footer>© <span id="year"></span> JUMIE Online Shopping. Shop Smart • Live Better.</footer>
 <script>
 const URL='https://vwiohwwquxiqytqcbwtj.supabase.co',KEY='sb_publishable_FGJ4Xs5dl5XMc3xrVULLTQ_x8c1cGwp';let products=[],cart=(()=>{try{return JSON.parse(localStorage.getItem('jumieCart')||'[]').filter(x=>x&&x.id!=null&&Number(x.qty)>0).map(x=>({...x,qty:Math.max(1,Math.floor(Number(x.qty))),price:Number(x.price)||0}));}catch{return [];}})(),activeCategory='all',wishlist=JSON.parse(localStorage.getItem('jumieWishlist')||'[]'),recentlyViewed=JSON.parse(localStorage.getItem('jumieRecent')||'[]');
 const $=id=>document.getElementById(id),money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function icon(n){n=(n||'').toLowerCase();if(/iphone|phone|samsung|tecno|infinix|pixel|redmi/.test(n))return'📱';if(/laptop|computer/.test(n))return'💻';if(/ear|airpod|speaker/.test(n))return'🎧';if(/watch/.test(n))return'⌚';return'🛍️';}
-function render(){let q=$('search').value.toLowerCase().trim(),list=products.filter(p=>{const hay=((p.name||'')+' '+(p.description||'')).toLowerCase();const matchesSearch=hay.includes(q);const terms={phones:['phone','iphone','samsung','tecno','infinix','tablet'],fashion:['fashion','dress','shirt','shoe','bag','clothing'],beauty:['beauty','makeup','skin','hair','perfume'],home:['home','kitchen','cook','chair','bed','appliance'],electronics:['laptop','computer','electronic','speaker','headphone','watch']};const matchesCategory=activeCategory==='all'||(terms[activeCategory]||[]).some(t=>hay.includes(t));return matchesSearch&&matchesCategory;});const sort=$('productSort')?.value||'recommended';if(sort==='price-low')list.sort((a,b)=>Number(a.price)-Number(b.price));if(sort==='price-high')list.sort((a,b)=>Number(b.price)-Number(a.price));if(sort==='name')list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));$('products').innerHTML=list.length?list.map(p=>`<article class="product"><button class="wishlist-toggle" data-wish-id="${esc(p.id)}" aria-label="Save to wishlist">♡</button>${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(p.name)}</div>`}<div class="info"><h3>${esc(p.name)}</h3><p class="price">${money(p.price)}</p><p class="stock">${p.stock==null||p.stock===''?'Availability to be confirmed':Number(p.stock)>0?p.stock+' available':'Out of stock'}</p><button class="add" data-id="${esc(p.id)}" ${p.stock!=null&&p.stock!==''&&Number(p.stock)<=0?'disabled':''}>🛒 Add to Cart</button>${p.seller_id?'<button class="secondary" data-message-seller="'+esc(p.id)+'">Message seller</button>':''}</div></article>`).join(''):'<p>No products found.</p>';/* Add-to-cart clicks are handled once by the document-level listener below. */document.querySelectorAll('[data-wish-id]').forEach(b=>{b.classList.toggle('saved',wishlist.includes(String(b.dataset.wishId)));b.onclick=()=>toggleWish(b.dataset.wishId)});}
+function render(){let q=$('search').value.toLowerCase().trim(),list=products.filter(p=>{const hay=((p.name||'')+' '+(p.description||'')).toLowerCase();const matchesSearch=hay.includes(q);const terms={phones:['phone','iphone','samsung','tecno','infinix','tablet'],fashion:['fashion','dress','shirt','shoe','bag','clothing'],beauty:['beauty','makeup','skin','hair','perfume'],home:['home','kitchen','cook','chair','bed','appliance'],electronics:['laptop','computer','electronic','speaker','headphone','watch']};const matchesCategory=activeCategory==='all'||(terms[activeCategory]||[]).some(t=>hay.includes(t));return matchesSearch&&matchesCategory;});const sort=$('productSort')?.value||'recommended';if(sort==='price-low')list.sort((a,b)=>Number(a.price)-Number(b.price));if(sort==='price-high')list.sort((a,b)=>Number(b.price)-Number(a.price));if(sort==='name')list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));$('products').innerHTML=list.length?list.map(p=>`<article class="product"><button class="wishlist-toggle" data-wish-id="${esc(p.id)}" aria-label="Save to wishlist">♡</button>${(p.image_url||p.image_urls?.[0])?`<img src="${esc(p.image_url||p.image_urls?.[0])}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(p.name)}</div>`}<div class="info"><h3>${esc(p.name)}</h3><p class="price">${money(p.price)}</p><p class="stock">${p.stock==null||p.stock===''?'Availability to be confirmed':Number(p.stock)>0?p.stock+' available':'Out of stock'}</p><button class="add" data-id="${esc(p.id)}" ${p.stock!=null&&p.stock!==''&&Number(p.stock)<=0?'disabled':''}>🛒 Add to Cart</button>${p.seller_id?'<button class="secondary" data-message-seller="'+esc(p.id)+'">Message seller</button>':''}</div></article>`).join(''):'<p>No products found.</p>';/* Add-to-cart clicks are handled once by the document-level listener below. */document.querySelectorAll('[data-wish-id]').forEach(b=>{b.classList.toggle('saved',wishlist.includes(String(b.dataset.wishId)));b.onclick=()=>toggleWish(b.dataset.wishId)});}
 function renderFlashDeals(){
  const target=$('flashProducts');if(!target)return;
  if(!products.length){target.innerHTML='<div class="jumie-flash-loading">No products are available for today’s featured picks yet.</div>';return}
@@ -430,7 +472,7 @@ function renderFlashDeals(){
   const price=Number(p.price||0),old=Number(p.original_price||0),discount=old>price&&old>0?Math.round((old-price)/old*100):0;
   const stockKnown=p.stock!=null&&p.stock!=='',stock=stockKnown?Math.max(0,Number(p.stock)):null,initial=Math.max(0,Number(p.flash_sale_initial_stock||0));
   const progress=initial>0?Math.max(0,Math.min(100,Math.round(stock/initial*100))):null;
-  return '<article class="jumie-flash-card"><div class="jumie-flash-image">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="jumie-flash-placeholder">'+icon(p.name)+'</span>')+'<span class="jumie-flash-tag">'+(discount?discount+'% OFF':'FEATURED PICK')+'</span></div><div class="jumie-flash-info"><h3>'+esc(p.name)+'</h3><p class="jumie-flash-price">'+money(price)+(discount?'<span class="jumie-flash-old">'+money(old)+'</span><span class="jumie-flash-discount">-'+discount+'%</span>':'')+'</p><p class="jumie-flash-stock">'+(stock===null?'Availability to be confirmed':stock>0?stock+' in stock':'Out of stock')+'</p>'+(progress!==null?'<div class="jumie-flash-progress" role="progressbar" aria-label="Stock remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+progress+'"><span style="width:'+progress+'%"></span></div>':'')+'<button class="jumie-flash-add" data-flash-id="'+esc(p.id)+'" '+(stock!==null&&stock<=0?'disabled':'')+'>＋ Add to Cart</button></div></article>';
+  return '<article class="jumie-flash-card"><div class="jumie-flash-image">'+((p.image_url||p.image_urls?.[0])?'<img src="'+esc(p.image_url||p.image_urls?.[0])+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="jumie-flash-placeholder">'+icon(p.name)+'</span>')+'<span class="jumie-flash-tag">'+(discount?discount+'% OFF':'FEATURED PICK')+'</span></div><div class="jumie-flash-info"><h3>'+esc(p.name)+'</h3><p class="jumie-flash-price">'+money(price)+(discount?'<span class="jumie-flash-old">'+money(old)+'</span><span class="jumie-flash-discount">-'+discount+'%</span>':'')+'</p><p class="jumie-flash-stock">'+(stock===null?'Availability to be confirmed':stock>0?stock+' in stock':'Out of stock')+'</p>'+(progress!==null?'<div class="jumie-flash-progress" role="progressbar" aria-label="Stock remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+progress+'"><span style="width:'+progress+'%"></span></div>':'')+'<button class="jumie-flash-add" data-flash-id="'+esc(p.id)+'" '+(stock!==null&&stock<=0?'disabled':'')+'>＋ Add to Cart</button></div></article>';
  }).join('');
  target.querySelectorAll('[data-flash-id]').forEach(b=>b.addEventListener('click',()=>add(b.dataset.flashId)));
 }
@@ -439,7 +481,7 @@ function renderHotDeals(){
  const picks=products.slice(0,6);
  target.innerHTML=picks.length?picks.map(p=>{
  const price=Number(p.price||0),old=Number(p.original_price||0),off=old>price&&old>0?Math.round((old-price)/old*100):0,rating=Number(p.rating||0),reviews=Number(p.review_count||0);
- return '<article class="jumie-hot-card">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="placeholder">'+icon(p.name)+'</div>')+'<div class="hot-info"><h3>'+esc(p.name)+'</h3>'+(rating?'<div class="hot-rating"><b>★</b> '+rating.toFixed(1)+(reviews?' ('+reviews+')':'')+'</div>':'')+'<p class="hot-price">'+money(price)+'</p>'+(off?'<span class="hot-old">'+money(old)+'</span><span class="hot-off">-'+off+'%</span>':'')+'<button class="jumie-flash-add" data-hot-add="'+esc(p.id)+'">Add to Cart</button></div></article>';
+ return '<article class="jumie-hot-card">'+((p.image_url||p.image_urls?.[0])?'<img src="'+esc(p.image_url||p.image_urls?.[0])+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="placeholder">'+icon(p.name)+'</div>')+'<div class="hot-info"><h3>'+esc(p.name)+'</h3>'+(rating?'<div class="hot-rating"><b>★</b> '+rating.toFixed(1)+(reviews?' ('+reviews+')':'')+'</div>':'')+'<p class="hot-price">'+money(price)+'</p>'+(off?'<span class="hot-old">'+money(old)+'</span><span class="hot-off">-'+off+'%</span>':'')+'<button class="jumie-flash-add" data-hot-add="'+esc(p.id)+'">Add to Cart</button></div></article>';
  }).join(''):'<p>No deals are available yet.</p>';
  target.querySelectorAll('[data-hot-add]').forEach(b=>b.onclick=()=>add(b.dataset.hotAdd));
 }
@@ -451,10 +493,10 @@ function updateFlashCountdown(){
  el.textContent=h+'h : '+m+'m : '+s+'s';
 }
 function toggleWish(id){id=String(id);wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];localStorage.setItem('jumieWishlist',JSON.stringify(wishlist));render();renderWishlist()}
-function renderWishlist(){const box=$('wishlistContent');if(!box)return;const recent=products.filter(p=>recentlyViewed.includes(String(p.id)));$('recentProducts').innerHTML=recent.map(p=>'<article class="product">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="">':'<div class="placeholder">'+icon(p.name)+'</div>')+'<div class="info"><h3>'+esc(p.name)+'</h3><p class="price">'+money(p.price)+'</p><button class="add" data-recent-add="'+esc(p.id)+'">Add to Cart</button></div></article>').join('')||'<p class="hint">Products you view will appear here.</p>';document.querySelectorAll('[data-recent-add]').forEach(b=>b.onclick=()=>add(b.dataset.recentAdd));const saved=products.filter(p=>wishlist.includes(String(p.id)));box.innerHTML=saved.length?'<div class="products">'+saved.map(p=>'<article class="product">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'<div class="placeholder">'+icon(p.name)+'</div>')+'<div class="info"><h3>'+esc(p.name)+'</h3><p class="price">'+money(p.price)+'</p><button class="add" data-wish-add="'+esc(p.id)+'">Add to Cart</button><button class="wish-remove" data-wish-remove="'+esc(p.id)+'">Remove</button></div></article>').join('')+'</div>':'<div class="empty-state"><div class="empty-icon">🧡</div><h2>You haven’t saved an item yet!</h2><p>Found something you like? Tap the heart next to the item to add it to your wishlist. All your saved items will appear here.</p><button class="primary-action" data-view="home">Continue Shopping</button></div>';
+function renderWishlist(){const box=$('wishlistContent');if(!box)return;const recent=products.filter(p=>recentlyViewed.includes(String(p.id)));$('recentProducts').innerHTML=recent.map(p=>'<article class="product">'+((p.image_url||p.image_urls?.[0])?'<img src="'+esc(p.image_url||p.image_urls?.[0])+'" alt="">':'<div class="placeholder">'+icon(p.name)+'</div>')+'<div class="info"><h3>'+esc(p.name)+'</h3><p class="price">'+money(p.price)+'</p><button class="add" data-recent-add="'+esc(p.id)+'">Add to Cart</button></div></article>').join('')||'<p class="hint">Products you view will appear here.</p>';document.querySelectorAll('[data-recent-add]').forEach(b=>b.onclick=()=>add(b.dataset.recentAdd));const saved=products.filter(p=>wishlist.includes(String(p.id)));box.innerHTML=saved.length?'<div class="products">'+saved.map(p=>'<article class="product">'+((p.image_url||p.image_urls?.[0])?'<img src="'+esc(p.image_url||p.image_urls?.[0])+'" alt="'+esc(p.name)+'">':'<div class="placeholder">'+icon(p.name)+'</div>')+'<div class="info"><h3>'+esc(p.name)+'</h3><p class="price">'+money(p.price)+'</p><button class="add" data-wish-add="'+esc(p.id)+'">Add to Cart</button><button class="wish-remove" data-wish-remove="'+esc(p.id)+'">Remove</button></div></article>').join('')+'</div>':'<div class="empty-state"><div class="empty-icon">🧡</div><h2>You haven’t saved an item yet!</h2><p>Found something you like? Tap the heart next to the item to add it to your wishlist. All your saved items will appear here.</p><button class="primary-action" data-view="home">Continue Shopping</button></div>';
 box.querySelectorAll('[data-wish-add]').forEach(b=>b.onclick=()=>add(b.dataset.wishAdd));box.querySelectorAll('[data-wish-remove]').forEach(b=>b.onclick=()=>toggleWish(b.dataset.wishRemove));}
 function categoryFor(p){const n=((p.name||'')+' '+(p.description||'')).toLowerCase();if(/phone|iphone|samsung|tecno|infinix|tablet/.test(n))return'Phones & Tablets';if(/fashion|dress|shirt|shoe|bag|clothing|watch/.test(n))return'Fashion';if(/beauty|makeup|skin|hair|perfume/.test(n))return'Health & Beauty';if(/laptop|computer|electronic|speaker|headphone|charger|power bank/.test(n))return'Electronics';if(/home|kitchen|cook|chair|bed|appliance|pillow/.test(n))return'Home & Office';if(/grocery|food|drink/.test(n))return'Groceries';return'Other Products'}
-function renderCategories(){const names=['Home & Office','Phones & Tablets','Fashion','Health & Beauty','Electronics','Computing','Grocery','Garden & Outdoors','Automobile','Sporting Goods','Other Products'];const tabs=$('categoryTabs'),content=$('categoryContent');if(!tabs||!content)return;const selected=window.jumieSelectedCategory||names[0];tabs.innerHTML=names.map(n=>'<button class="'+(selected===n?'active':'')+'" data-cat-tab="'+esc(n)+'">'+esc(n)+'</button>').join('');const groups=selected==='Home & Office'?['All Products','Home & Office','Appliances','Small Appliances']:selected==='Phones & Tablets'?['All Products','Smartphones','Tablets','Phone Accessories']:selected==='Fashion'?['All Products','Clothing','Shoes','Bags']:selected==='Health & Beauty'?['All Products','Beauty','Personal Care']:selected==='Electronics'?['All Products','Electronics','Accessories']:['All Products',selected];const subset=selected==='Home & Office'?products.filter(p=>['Home & Office','Other Products'].includes(categoryFor(p))):products.filter(p=>categoryFor(p)===selected);content.innerHTML=groups.map((g,i)=>'<section class="category-group"><h3>'+esc(g)+(i===0?'<span>›</span>':'<a href="#categoryProducts">See All</a>')+'</h3><div class="category-mini-grid">'+(i===0?subset.slice(0,3):subset.slice(i*3,(i+1)*3)).map(p=>'<button data-category-product="'+esc(p.id)+'">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="">':'<span>'+icon(p.name)+'</span>')+'<small>'+esc(p.name)+'</small></button>').join('')+'</div></section>').join('')||'<div class="empty-state">Products in this category will appear here as you add them to JUMIE.</div>';tabs.querySelectorAll('[data-cat-tab]').forEach(b=>b.onclick=()=>{window.jumieSelectedCategory=b.dataset.catTab;renderCategories()});content.querySelectorAll('[data-category-product]').forEach(b=>b.onclick=()=>{const p=products.find(x=>String(x.id)===b.dataset.categoryProduct);if(p){recentlyViewed=[String(p.id),...recentlyViewed.filter(x=>x!==String(p.id))].slice(0,6);localStorage.setItem('jumieRecent',JSON.stringify(recentlyViewed));showView('home');$('search').value=p.name;render()}})}
+function renderCategories(){const names=['Home & Office','Phones & Tablets','Fashion','Health & Beauty','Electronics','Computing','Grocery','Garden & Outdoors','Automobile','Sporting Goods','Other Products'];const tabs=$('categoryTabs'),content=$('categoryContent');if(!tabs||!content)return;const selected=window.jumieSelectedCategory||names[0];tabs.innerHTML=names.map(n=>'<button class="'+(selected===n?'active':'')+'" data-cat-tab="'+esc(n)+'">'+esc(n)+'</button>').join('');const groups=selected==='Home & Office'?['All Products','Home & Office','Appliances','Small Appliances']:selected==='Phones & Tablets'?['All Products','Smartphones','Tablets','Phone Accessories']:selected==='Fashion'?['All Products','Clothing','Shoes','Bags']:selected==='Health & Beauty'?['All Products','Beauty','Personal Care']:selected==='Electronics'?['All Products','Electronics','Accessories']:['All Products',selected];const subset=selected==='Home & Office'?products.filter(p=>['Home & Office','Other Products'].includes(categoryFor(p))):products.filter(p=>categoryFor(p)===selected);content.innerHTML=groups.map((g,i)=>'<section class="category-group"><h3>'+esc(g)+(i===0?'<span>›</span>':'<a href="#categoryProducts">See All</a>')+'</h3><div class="category-mini-grid">'+(i===0?subset.slice(0,3):subset.slice(i*3,(i+1)*3)).map(p=>'<button data-category-product="'+esc(p.id)+'">'+((p.image_url||p.image_urls?.[0])?'<img src="'+esc(p.image_url||p.image_urls?.[0])+'" alt="">':'<span>'+icon(p.name)+'</span>')+'<small>'+esc(p.name)+'</small></button>').join('')+'</div></section>').join('')||'<div class="empty-state">Products in this category will appear here as you add them to JUMIE.</div>';tabs.querySelectorAll('[data-cat-tab]').forEach(b=>b.onclick=()=>{window.jumieSelectedCategory=b.dataset.catTab;renderCategories()});content.querySelectorAll('[data-category-product]').forEach(b=>b.onclick=()=>{const p=products.find(x=>String(x.id)===b.dataset.categoryProduct);if(p){recentlyViewed=[String(p.id),...recentlyViewed.filter(x=>x!==String(p.id))].slice(0,6);localStorage.setItem('jumieRecent',JSON.stringify(recentlyViewed));showView('home');$('search').value=p.name;render()}})}
 async function loadJumieCustomerSupport(){
  const box=$('jumieCustomerSupport');if(!box)return;
  const session=await getFreshCustomerSession().catch(()=>null);
@@ -572,7 +614,7 @@ async function startJumieConversation(productId){
   showView('account');document.getElementById('inbox')?.scrollIntoView({behavior:'smooth'});await loadJumieInbox();await openJumieConversation(conversation.id,session);
  }catch(e){alert(e.message)}
 }
-function showView(view){const ids={home:'homeView',categories:'categoriesView',cart:'cartView',wishlist:'wishlistView',account:'accountView'};Object.entries(ids).forEach(([k,id])=>$(id)?.classList.toggle('active',k===view));document.querySelectorAll('.bottomnav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='categories')renderCategories();if(view==='wishlist')renderWishlist();if(view==='account'){const s=readCustomerSession();loadJumieInbox();loadJumieCustomerSupport();loadJumieAdminSupport();$('accountWelcome').innerHTML=s&&s.user?'<h2>Welcome '+esc((s.user.email||'JUMlA Online Shopping customer').split('@')[0])+'!</h2><p>'+esc(s.user.email||'')+'</p>':'<h2>Welcome to JUMlA!</h2><p>Sign in to manage your account.</p>';}if(view==='cart')renderCart();window.scrollTo({top:0,behavior:'smooth'})}
+function showView(view){const ids={home:'homeView',categories:'categoriesView',cart:'cartView',wishlist:'wishlistView',account:'accountView'};Object.entries(ids).forEach(([k,id])=>$(id)?.classList.toggle('active',k===view));document.querySelectorAll('.bottomnav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='categories')renderCategories();if(view==='wishlist')renderWishlist();if(view==='account'){const s=readCustomerSession();loadJumieInbox();loadJumieCustomerSupport();loadJumieAdminSupport();$('accountWelcome').innerHTML=s&&s.user?'<h2>Welcome '+esc((s.user.email||'JUMIE Online Shopping customer').split('@')[0])+'!</h2><p>'+esc(s.user.email||'')+'</p>':'<h2>Welcome to JUMIE!</h2><p>Sign in to manage your account.</p>';}if(view==='cart')renderCart();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.bottomnav [data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 /* Reliable delegated Add to Cart handler for products rendered after inventory loads. */
 document.addEventListener('click',function(event){
@@ -610,7 +652,7 @@ function renderCart(){
  
  $('items').innerHTML=cart.length?'<div class="cart-summary"><h3>CART SUMMARY</h3><div><span>Cart ('+count+')</span><b>'+money(sum)+'</b></div><div class="cart-subtotal"><span>Subtotal</span><b>'+money(sum)+'</b></div></div><h3 class="cart-items-title">Cart ('+count+')</h3>'+cart.map((x,i)=>{
  const p=products.find(p=>String(p.id)===String(x.id)),old=Number(p?.original_price||0),discount=old>x.price&&old>0?Math.round((old-x.price)/old*100):0,stock=p?.stock==null?null:Number(p.stock),out=stock===0;
- return '<article class="cart-line"><div class="cart-thumb">'+(p&&p.image_url?'<img src="'+esc(p.image_url)+'" alt="">':'🛍️')+'</div><div class="cart-line-info"><h3>'+esc(x.name)+'</h3>'+(p?.variation?'<p class="cart-line-variation">Variation: '+esc(p.variation)+'</p>':'')+'<b>'+money(x.price)+'</b>'+(discount?'<span class="cart-line-old">'+money(old)+'</span><span class="cart-line-discount">-'+discount+'%</span>':'')+'<p>'+(out?'Out of Stock':stock===null?'Availability to be confirmed':'In Stock')+'</p><div class="cart-actions"><button data-del="'+i+'">Remove</button><div class="qty-control"><button data-qty="'+i+'" data-change="-1" aria-label="Decrease quantity">−</button><b>'+x.qty+'</b><button data-qty="'+i+'" data-change="1" aria-label="Increase quantity" '+(out||(stock!==null&&x.qty>=stock)?'disabled':'')+'>＋</button></div></div></div></article>';
+ return '<article class="cart-line"><div class="cart-thumb">'+(p&&(p.image_url||p.image_urls?.[0])?'<img src="'+esc(p.image_url||p.image_urls?.[0])+'" alt="">':'🛍️')+'</div><div class="cart-line-info"><h3>'+esc(x.name)+'</h3>'+(p?.variation?'<p class="cart-line-variation">Variation: '+esc(p.variation)+'</p>':'')+'<b>'+money(x.price)+'</b>'+(discount?'<span class="cart-line-old">'+money(old)+'</span><span class="cart-line-discount">-'+discount+'%</span>':'')+'<p>'+(out?'Out of Stock':stock===null?'Availability to be confirmed':'In Stock')+'</p><div class="cart-actions"><button data-del="'+i+'">Remove</button><div class="qty-control"><button data-qty="'+i+'" data-change="-1" aria-label="Decrease quantity">−</button><b>'+x.qty+'</b><button data-qty="'+i+'" data-change="1" aria-label="Increase quantity" '+(out||(stock!==null&&x.qty>=stock)?'disabled':'')+'>＋</button></div></div></div></article>';
  }).join(''):'<div class="empty-state"><div class="empty-icon">🛒</div><h2>Your cart is empty</h2><p>Find something you love and add it to your cart.</p><button class="primary-action" data-view="home">Continue Shopping</button></div>';
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.del,1);saveCart();renderCart()});
  document.querySelectorAll('[data-qty]').forEach(b=>b.onclick=()=>{let i=+b.dataset.qty,change=+b.dataset.change;cart[i].qty=Math.max(1,cart[i].qty+change);let p=products.find(p=>String(p.id)===String(cart[i].id));if(p&&Number(p.stock)>0)cart[i].qty=Math.min(cart[i].qty,Number(p.stock));saveCart();renderCart()});
@@ -872,7 +914,7 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id==='refreshAdminOr
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='refreshSupportAdmin')loadJumieAdminSupport()});
 function showCustomer(){
  const s=readCustomerSession(),state=$('accountState'),form=$('accountForm');
- if(s&&s.user){loadAdminOrders();loadJumieAdminSupport();loadSellerCenter();state.innerHTML='<b>Signed in as '+esc(s.user.email||'JUMlA Online Shopping customer')+'</b>';form.style.display='none';$('accountMessage').textContent='You are signed in. Your orders are available below.';let b=document.getElementById('accountLogout');if(!b){b=document.createElement('button');b.id='accountLogout';b.textContent='Log Out';b.onclick=()=>{localStorage.removeItem(AUTH_STORE);showCustomer();$('accountMessage').textContent='You have been signed out.'};state.appendChild(b)}loadCustomerOrders()}
+ if(s&&s.user){loadAdminOrders();loadJumieAdminSupport();loadSellerCenter();state.innerHTML='<b>Signed in as '+esc(s.user.email||'JUMIE Online Shopping customer')+'</b>';form.style.display='none';$('accountMessage').textContent='You are signed in. Your orders are available below.';let b=document.getElementById('accountLogout');if(!b){b=document.createElement('button');b.id='accountLogout';b.textContent='Log Out';b.onclick=()=>{localStorage.removeItem(AUTH_STORE);showCustomer();$('accountMessage').textContent='You have been signed out.'};state.appendChild(b)}loadCustomerOrders()}
  else{$('adminOrdersPanel').style.display='none';$('sellerCenterPanel').style.display='none';$('adminSellerPanel').style.display='none';state.textContent='Sign in or create an account to get started.';form.style.display='flex';let b=document.getElementById('accountLogout');if(b)b.remove();loadCustomerOrders()}
 }
 async function customerAuth(mode){
@@ -884,7 +926,7 @@ async function customerAuth(mode){
   const response=await fetch(URL+endpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({email,password})});
   const data=await response.json();
   if(!response.ok)throw Error(data.msg||data.message||data.error_description||data.error||'Please try again.');
-  if(data.access_token&&data.user){localStorage.setItem(AUTH_STORE,JSON.stringify({access_token:data.access_token,refresh_token:data.refresh_token,user:data.user}));showCustomer();$('accountMessage').textContent='Welcome to JUMlA! You are signed in.'}
+  if(data.access_token&&data.user){localStorage.setItem(AUTH_STORE,JSON.stringify({access_token:data.access_token,refresh_token:data.refresh_token,user:data.user}));showCustomer();$('accountMessage').textContent='Welcome to JUMIE! You are signed in.'}
   else{$('accountMessage').textContent='Account created. Check your email for a verification link, then return here and log in.'}
  }catch(e){$('accountMessage').textContent='Account error: '+e.message}
  finally{buttons.forEach(b=>b.disabled=false)}
@@ -1011,7 +1053,7 @@ if ("serviceWorker" in navigator) {
 .jpDetailsBtn{width:100%;padding:9px;margin-top:6px;border:1px solid #ddd;background:#fff;border-radius:6px;font-weight:bold;font-size:12px}
 @media(min-width:700px){#jpBody{border-radius:10px;overflow:hidden}#jpBody .jpImage{height:380px}}
 </style>
-<div id="jpPage"><div class="jpHead"><button id="jpBack">‹</button><div class="jpSearch">⌕ &nbsp; Search on JUMlA</div>🛒</div><div id="jpBody"></div><div class="jpFoot"><button id="jpClose">⌂</button><button id="jpAdd">Add To Cart</button></div></div>
+<div id="jpPage"><div class="jpHead"><button id="jpBack">‹</button><div class="jpSearch">⌕ &nbsp; Search on JUMIE</div>🛒</div><div id="jpBody"></div><div class="jpFoot"><button id="jpClose">⌂</button><button id="jpAdd">Add To Cart</button></div></div>
 <script>
 (function(){
 const page=document.getElementById('jpPage'),body=document.getElementById('jpBody');if(!page||!body)return;
@@ -1021,7 +1063,7 @@ function open(p){
 selected=p;const price=Number(p.price||0),old=Number(p.original_price||0),off=old>price&&old?Math.round((old-price)/old*100):0;
 const stock=p.stock==null||p.stock===''?null:Number(p.stock),stockText=stock===null?'Availability to be confirmed':stock<=0?'Out of stock':stock<=5?'Few units left':'In Stock';
 const rating=Number(p.rating||0),reviews=Number(p.review_count||0),img=p.image_url;
-body.innerHTML='<div>'+(img?'<img class="jpImage" src="'+esc(img)+'" alt="'+esc(p.name)+'">':'<div class="jpImage" style="font-size:90px;text-align:center">🛍️</div>')+'</div><div class="jpInfo"><span class="jpBadge">JUMlA Online Shopping</span>'+(off?'<span class="jpBadge">Deal</span>':'')+'<h1>'+esc(p.name)+'</h1>'+(p.brand?'<div class="jpBrand">Brand: <b>'+esc(p.brand)+'</b></div>':'')+'<div class="jpPrice">'+money(price)+'</div>'+(off?'<span class="jpOld">'+money(old)+'</span><span class="jpOff">-'+off+'%</span>':'')+'<div class="jpStock">'+stockText+'</div><div class="jpShip">Shipping: Delivery fee and options calculated at checkout</div>'+(rating?'<div class="jpRating">★★★★★ <span>'+rating.toFixed(1)+(reviews?' ('+reviews+' ratings)':'')+'</span></div>':'')+(p.variation?'<div class="jpSection"><h2>Variation</h2>'+esc(p.variation)+'</div>':'')+'</div><div class="jpSection"><h2>Product Description</h2>'+(p.description?esc(p.description):'Product details will be updated by JUMIE Store.')+'</div><div class="jpSection"><h2>Product details</h2>'+(p.category?'Category: '+esc(p.category)+'<br>':'')+(p.brand?'Brand: '+esc(p.brand)+'<br>':'')+'Availability: '+stockText+'</div>';
+body.innerHTML='<div>'+(img?'<img class="jpImage" src="'+esc(img)+'" alt="'+esc(p.name)+'">':'<div class="jpImage" style="font-size:90px;text-align:center">🛍️</div>')+'</div><div class="jpInfo"><span class="jpBadge">JUMIE Online Shopping</span>'+(off?'<span class="jpBadge">Deal</span>':'')+'<h1>'+esc(p.name)+'</h1>'+(p.brand?'<div class="jpBrand">Brand: <b>'+esc(p.brand)+'</b></div>':'')+'<div class="jpPrice">'+money(price)+'</div>'+(off?'<span class="jpOld">'+money(old)+'</span><span class="jpOff">-'+off+'%</span>':'')+'<div class="jpStock">'+stockText+'</div><div class="jpShip">Shipping: Delivery fee and options calculated at checkout</div>'+(rating?'<div class="jpRating">★★★★★ <span>'+rating.toFixed(1)+(reviews?' ('+reviews+' ratings)':'')+'</span></div>':'')+(p.variation?'<div class="jpSection"><h2>Variation</h2>'+esc(p.variation)+'</div>':'')+'</div><div class="jpSection"><h2>Product Description</h2>'+(p.description?esc(p.description):'Product details will be updated by JUMIE Store.')+'</div><div class="jpSection"><h2>Product details</h2>'+(p.category?'Category: '+esc(p.category)+'<br>':'')+(p.brand?'Brand: '+esc(p.brand)+'<br>':'')+'Availability: '+stockText+'</div>';
 page.classList.add('open');document.body.style.overflow='hidden';const b=document.getElementById('jpAdd');b.disabled=stock!==null&&stock<=0;b.textContent=b.disabled?'Out of Stock':'Add To Cart';
 }
 function close(){page.classList.remove('open');document.body.style.overflow='';selected=null}
@@ -1160,7 +1202,7 @@ footer{background:#20242b;margin-top:40px;padding:38px 18px;line-height:1.8}
   const heading = document.createElement("h2");
   const message = document.createElement("p");
   heading.textContent = "Checking your payment…";
-  message.textContent = "Please wait while JUMlA Online Shopping securely checks the transaction with Flutterwave.";
+  message.textContent = "Please wait while JUMIE Online Shopping securely checks the transaction with Flutterwave.";
   panel.append(heading, message);
   main.prepend(panel);
 
@@ -1173,7 +1215,7 @@ footer{background:#20242b;margin-top:40px;padding:38px 18px;line-height:1.8}
       if (!txRef) {
         try { customerSession = await getFreshCustomerSession(); } catch (_) {}
         if (!customerSession?.access_token) {
-          throw new Error("We could not find the order reference. Please sign in and contact JUMlA Online Shopping support before paying again.");
+          throw new Error("We could not find the order reference. Please sign in and contact JUMIE Online Shopping support before paying again.");
         }
       }
       const response = await fetch(URL + "/functions/v1/flutterwave-confirm", {
@@ -1192,12 +1234,12 @@ footer{background:#20242b;margin-top:40px;padding:38px 18px;line-height:1.8}
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.status !== "success") {
-        throw new Error(data.error || "Flutterwave has not confirmed this payment yet. If money was deducted, contact JUMlA Online Shopping support before trying again.");
+        throw new Error(data.error || "Flutterwave has not confirmed this payment yet. If money was deducted, contact JUMIE Online Shopping support before trying again.");
       }
 
       panel.className = "jumie-payment-result";
       heading.textContent = "✓ Payment Successful!";
-      message.textContent = "Thank you for shopping with JUMlA Online Shopping. Your payment has been verified and your order is confirmed.";
+      message.textContent = "Thank you for shopping with JUMIE Online Shopping. Your payment has been verified and your order is confirmed.";
       const delivery = document.createElement("p");
       const date = data.expected_delivery_date
         ? new Date(data.expected_delivery_date).toLocaleDateString("en-NG", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Lagos" })
@@ -1233,7 +1275,7 @@ footer{background:#20242b;margin-top:40px;padding:38px 18px;line-height:1.8}
           if (recovery.ok && recovered.status === "success") {
             panel.className = "jumie-payment-result";
             heading.textContent = "✓ Payment Successful!";
-            message.textContent = "Your payment has already been verified and your JUMlA Online Shopping order is confirmed.";
+            message.textContent = "Your payment has already been verified and your JUMIE Online Shopping order is confirmed.";
             const delivery = document.createElement("p");
             delivery.textContent = "Delivery: Please allow up to 14 days after successful payment for your order to arrive.";
             const order = document.createElement("p");
@@ -1267,7 +1309,7 @@ footer{background:#20242b;margin-top:40px;padding:38px 18px;line-height:1.8}
           if (Array.isArray(paidRows) && paidRows.length && String(paidRows[0].payment_status).toLowerCase() === "paid") {
             panel.className = "jumie-payment-result";
             heading.textContent = "✓ Payment Successful!";
-            message.textContent = "Your JUMlA Online Shopping account has a payment-confirmed order. You do not need to pay again.";
+            message.textContent = "Your JUMIE Online Shopping account has a payment-confirmed order. You do not need to pay again.";
             const delivery = document.createElement("p");
             delivery.textContent = "Delivery: Please allow up to 14 days after successful payment for your order to arrive.";
             const order = document.createElement("p");
