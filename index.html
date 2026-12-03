@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f68b1f"><meta name="description" content="JUMlA Online Shopping — shop fashion, phones, electronics, beauty and home essentials at great prices.">
-<title>JUMlA Online Shopping</title>
+<meta name="theme-color" content="#f47b20"><meta name="description" content="Shop phones, fashion, electronics, beauty and home essentials on JUMIE. Great finds, secure checkout and convenient shopping across Nigeria.">
+<title>JUMIE | Shop Phones, Fashion, Electronics & More</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <style>
 :root{--orange:#f68b1f;--deep:#e86b00;--ink:#282a2e;--muted:#737982;--bg:#f4f5f8;--line:#e8e9ed;--green:#168b45}
@@ -1043,6 +1043,99 @@ const list=document.getElementById('products');if(list){new MutationObserver(dec
 .jumie-payment-result.pending{border-color:#f1d49d;background:#fffaf0;color:#664b16}
 .jumie-payment-result.failed{border-color:#f1b7b7;background:#fff5f5;color:#842323}
 @media(max-width:650px){.jumie-payment-result{margin:10px 0;padding:14px}.jumie-payment-result h2{font-size:18px}.jumie-payment-result p{font-size:13px}}
+
+/* JUMIE professional storefront refresh — visual-only overrides */
+:root{
+ --orange:#f47b20;--deep:#d95d0b;--ink:#20242b;--muted:#69717d;
+ --bg:#f5f6f8;--line:#e6e8ec;--green:#13834b;
+ --jumie-radius:14px;
+}
+html{scroll-padding-top:110px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f6f8;color:#20242b;letter-spacing:-.01em}
+button,input,textarea,select{font-family:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.promo,.jumie-utility{background:#20242b}
+header,.jumie-main-header{box-shadow:0 4px 18px rgba(24,32,44,.07)}
+.jumie-head-inner{max-width:1380px;padding-top:14px;padding-bottom:14px;gap:22px}
+.logo strong{font-weight:900;letter-spacing:-1.3px}
+.mark{background:linear-gradient(145deg,#ff9b43,#e85e08);box-shadow:0 5px 12px #e86b002b}
+.search input{background:#f7f8fa;border-color:#e5e7eb;padding:13px 16px}
+.search input:focus{background:#fff;box-shadow:0 0 0 3px #f47b201a}
+.search button{background:#f47b20;transition:background .18s,transform .18s}
+.search button:hover,.shopbtn:hover,.add:hover,.checkout:hover{background:#d95d0b}
+.jumie-nav>div{max-width:1380px}
+.jumie-nav a{color:#4c535d;transition:color .15s}
+.jumie-nav a:hover{color:#d95d0b}
+main{max-width:1380px;margin:22px auto;padding-left:20px;padding-right:20px}
+.jumie-home-hero{gap:16px;margin-bottom:19px}
+.jumie-sidecats,.sidecats{border:1px solid #eceef1;border-radius:14px;box-shadow:0 5px 18px rgba(24,32,44,.035)}
+.jumie-sidecats button,.sidecats button{padding-top:12px;padding-bottom:12px;color:#424a55;font-weight:550;transition:background .15s,color .15s}
+.jumie-banner-carousel{border-radius:16px;box-shadow:0 8px 26px rgba(31,22,42,.09)}
+.jumie-right-card{border-radius:14px;box-shadow:0 5px 16px rgba(24,32,44,.06)}
+.jumie-banner-copy h1{letter-spacing:-1.5px}
+.jumie-banner-copy p{line-height:1.65}
+.jumie-banner-copy a,.jumie-banner-copy button{border-radius:9px;transition:transform .15s}
+.jumie-banner-copy a:hover,.jumie-banner-copy button:hover{transform:translateY(-2px)}
+.quickcats button{border-color:#eceef1;border-radius:13px;padding:15px 7px;box-shadow:0 3px 12px rgba(24,32,44,.025);transition:all .18s}
+.quickcats button:hover,.quickcats button.active{transform:translateY(-2px);box-shadow:0 7px 18px rgba(244,123,32,.1)}
+.promo-tiles{gap:15px;margin:18px 0}
+.tile{border-radius:14px;padding:18px;min-height:108px;box-shadow:0 6px 18px rgba(24,32,44,.07)}
+.section{margin:25px 0}
+.sectionhead{margin-bottom:14px}
+.sectionhead h2{font-size:21px;font-weight:800;letter-spacing:-.5px}
+.panel,.account-panel,.cart{border:1px solid #e9ebef;border-radius:15px;box-shadow:0 5px 18px rgba(24,32,44,.035)}
+.products{gap:14px}
+.product{border:1px solid #e9ebef;border-radius:13px;box-shadow:0 3px 12px rgba(24,32,44,.025);transition:transform .2s,box-shadow .2s,border-color .2s}
+.product:hover{transform:translateY(-4px);border-color:#f4c59f;box-shadow:0 12px 28px rgba(24,32,44,.09)}
+.product img,.placeholder{height:190px}
+.info{padding:12px}
+.info h3{font-size:13px;font-weight:600;line-height:1.45;color:#343b45}
+.price{font-size:18px;color:#20242b}
+.add,.checkout,.shopbtn,.account-panel button{border-radius:9px;font-weight:750;transition:background .18s,transform .18s}
+.add:hover,.checkout:hover{transform:translateY(-1px)}
+.jumie-flash{border-radius:16px;padding:20px;box-shadow:0 8px 22px rgba(189,23,69,.1)}
+.jumie-flash-card{border-radius:12px}
+.jumie-flash-image{height:165px}
+.benefits{gap:14px}
+.benefits div{border:1px solid #e9ebef;border-radius:13px;box-shadow:0 4px 14px rgba(24,32,44,.025)}
+.account-welcome{border-radius:14px}
+.account-menu{background:#fff;border:1px solid #e9ebef;border-radius:14px;padding:12px;margin-top:14px}
+.account-menu a,.account-menu button{border-radius:9px}
+.account-menu a:hover,.account-menu button:hover{background:#fff5ed;color:#c65308}
+.account-panel,.cart{padding:20px}
+.account-panel h2,.cart h2{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.account-panel input,.account-panel textarea,.delivery input,.delivery textarea,select{border:1px solid #dfe3e8;border-radius:9px;background:#fff}
+.account-panel input:focus,.account-panel textarea:focus,.delivery input:focus,.delivery textarea:focus{outline:none;border-color:#f47b20;box-shadow:0 0 0 3px #f47b2018}
+.seller-item{border:1px solid #e9ebef!important;border-radius:12px!important;padding:14px!important;margin:10px 0!important}
+footer{background:#20242b;margin-top:40px;padding:38px 18px;line-height:1.8}
+.bottomnav{box-shadow:0 -5px 22px rgba(24,32,44,.08);border-top:1px solid #e9ebef}
+.bottomnav a{padding:3px 0}
+.bottomnav a.active{color:#d95d0b}
+.status{border:1px solid #eceef1}
+@media(min-width:1200px){.products{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:900px){main{padding-left:14px;padding-right:14px}.products{gap:11px}}
+@media(max-width:650px){
+ main{padding-left:10px;padding-right:10px;margin:12px auto}
+ .jumie-head-inner{padding:10px 12px;gap:9px}
+ .jumie-home-hero{margin-bottom:13px}
+ .jumie-banner-carousel{border-radius:13px;min-height:215px}
+ .quickcats{gap:8px}
+ .quickcats button{border-radius:11px;padding:11px 4px}
+ .promo-tiles{gap:8px}
+ .tile{min-height:82px;border-radius:11px;padding:10px}
+ .section{margin:18px 0}
+ .sectionhead h2{font-size:17px}
+ .products{gap:9px}
+ .product{border-radius:11px}
+ .product img,.placeholder{height:150px}
+ .info{padding:9px}
+ .account-panel,.cart{padding:14px;border-radius:13px}
+ .account-panel h2,.cart h2{font-size:18px}
+ .jumie-flash{padding:13px;border-radius:13px}
+ .jumie-flash-head h2{font-size:21px}
+ footer{padding:28px 16px}
+}
+
 </style>
 <script>
 (function(){
