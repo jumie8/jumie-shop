@@ -672,14 +672,17 @@ $('searchForm').onsubmit=e=>e.preventDefault();$('search').oninput=render;$('pro
 
 const AUTH_STORE='jumieCustomerSession';
 function readCustomerSession(){try{return JSON.parse(localStorage.getItem(AUTH_STORE)||'null')}catch{return null}}
-async function getFreshCustomerSession(){
+async function getFreshCustomerSession(forceRefresh=false){
  const session=readCustomerSession();
  if(!session?.access_token)return null;
- // Reuse a still-valid access token; otherwise rotate it with Supabase Auth.
- try{
-  const check=await fetch(URL+'/auth/v1/user',{headers:{apikey:KEY,Authorization:'Bearer '+session.access_token},cache:'no-store'});
-  if(check.ok)return session;
- }catch(e){console.warn('Could not validate saved JUMIE session:',e)}
+ // Storage can reject an access token whose exp is stale even if Auth's
+ // user endpoint still accepts it; product-photo uploads force token rotation.
+ if(!forceRefresh){
+  try{
+   const check=await fetch(URL+'/auth/v1/user',{headers:{apikey:KEY,Authorization:'Bearer '+session.access_token},cache:'no-store'});
+   if(check.ok)return session;
+  }catch(e){console.warn('Could not validate saved JUMIE session:',e)}
+ }
  if(!session.refresh_token){
   localStorage.removeItem(AUTH_STORE);
   throw new Error('Your sign-in session has expired. Please open Account and log in again.');
@@ -806,20 +809,24 @@ async function loadSellerCenter(){
     try{
      const imageFiles=Array.from(productImageInput?.files||[]);
      if(!imageFiles.length)throw Error('Please choose at least one product photo from your phone gallery.');
-     if(imageFiles.length>5)throw Error('You can add up to 5 product photos.');
+     if(imageFiles.length>5)throw Error('You can add up to 5 photos.');
      if(imageFiles.some(file=>!file.type.startsWith('image/')))throw Error('Please select image files only.');
      if(imageFiles.some(file=>file.size>8*1024*1024))throw Error('Each photo must be smaller than 8 MB.');
+     // Refresh JWT just before Storage upload; stale exp claims can be rejected.
+     const uploadSession=await getFreshCustomerSession(true);
+     if(!uploadSession?.access_token)throw Error('Your sign-in session expired. Please sign in again.');
+     const sellerHeaders={apikey:KEY,Authorization:'Bearer '+uploadSession.access_token,Accept:'application/json'};
      const uploadedImageUrls=await Promise.all(imageFiles.map(async(file,index)=>{
       const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
       const imagePath=profile.id+'/'+Date.now()+'-'+index+'-'+safeName;
-      const uploadRes=await fetch(URL+'/storage/v1/object/jumie-products/'+imagePath,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type,'x-upsert':'false'},body:file});
-      if(!uploadRes.ok)throw Error('Photo upload failed: '+(await uploadRes.text()).slice(0,180));
+      const uploadRes=await fetch(URL+'/storage/v1/object/jumie-products/'+imagePath,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+uploadSession.access_token,'Content-Type':file.type,'x-upsert':'false'},body:file});
+      if(!uploadRes.ok)throw Error('Photo upload failed (HTTP '+uploadRes.status+'): '+(await uploadRes.text()).slice(0,180));
       return URL+'/storage/v1/object/public/jumie-products/'+imagePath;
      }));
      data.image_url=uploadedImageUrls[0];
      data.image_urls=uploadedImageUrls;
      delete data.product_images;
-     const response=await fetch(URL+'/rest/v1/products',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(data)});
+     const response=await fetch(URL+'/rest/v1/products',{method:'POST',headers:{...sellerHeaders,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(data)});
      if(!response.ok)throw Error((await response.text()).slice(0,240)||'Could not publish product');
      $('sellerProductMessage').textContent='Product published successfully.';
      productForm.reset();await loadSellerCenter();
