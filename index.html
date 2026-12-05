@@ -768,6 +768,7 @@ async function loadSellerCenter(){
     if(bankListMessage)bankListMessage.textContent=banks.length+' supported Nigerian banks loaded. Select the bank holding your account.';
    }catch(bankError){
     bankSelect.innerHTML='<option value="">Bank list could not load</option>';bankSelect.disabled=true;
+    const bankSubmit=bankSelect.closest('form')?.querySelector('button[type="submit"]');if(bankSubmit)bankSubmit.disabled=true;
     if(bankListMessage)bankListMessage.textContent=bankError.message||'Could not load bank directory. Refresh and try again.';
    }
   }
