@@ -728,14 +728,16 @@ async function loadSellerCenter(){
  target.innerHTML='<p class="account-note">Loading your seller account…</p>';
  const headers={apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'};
  try{
-  const res=await fetch(URL+'/rest/v1/seller_profiles?select=id,user_id,store_name,phone,bank_name,account_name,account_number,status,created_at&user_id=eq.'+encodeURIComponent(session.user.id)+'&limit=1',{headers,cache:'no-store'});
+  const res=await fetch(URL+'/rest/v1/seller_profiles?select=id,user_id,store_name,phone,bank_name,bank_code,account_name,account_number,status,created_at&user_id=eq.'+encodeURIComponent(session.user.id)+'&limit=1',{headers,cache:'no-store'});
   if(!res.ok)throw Error('Could not load seller profile (HTTP '+res.status+').');
   const rows=await res.json(),profile=rows[0]||null;
   const escVal=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const form=(p)=>'<form id="sellerProfileForm" class="seller-form">'+
    '<label>Store name<input name="store_name" required maxlength="100" value="'+escVal(p?.store_name)+'" placeholder="Your business/store name"></label>'+
    '<label>Phone number<input name="phone" required value="'+escVal(p?.phone)+'" placeholder="080..."></label>'+
-   '<label>Bank name<input name="bank_name" required value="'+escVal(p?.bank_name)+'" placeholder="Your Nigerian bank"></label>'+
+   '<label>Bank<select name="bank_code" id="sellerBankCode" required><option value="">Loading supported banks…</option></select></label>'+
+   '<input type="hidden" name="bank_name" id="sellerBankName" value="'+escVal(p?.bank_name)+'">'+
+   '<p id="sellerBankListMessage" class="account-note">Select your bank from Flutterwave’s supported bank list.</p>'+
 
    '<label>Account name<input name="account_name" required value="'+escVal(p?.account_name)+'" placeholder="Account holder name"></label>'+
    '<label>Account number<input name="account_number" required inputmode="numeric" maxlength="10" value="'+escVal(p?.account_number)+'" placeholder="10-digit account number"></label>'+
@@ -748,6 +750,26 @@ async function loadSellerCenter(){
     '<details><summary><b>Store and bank details</b></summary>'+form(profile)+'</details><p id="sellerProfileMessage" class="account-note" role="status"></p>'+
     (profile.status==='approved'?'<div id="sellerWalletArea"><h3>💰 Your Seller Wallet</h3><p class="account-note">Loading wallet…</p></div><h3>➕ Add a product</h3><form id="sellerProductForm" class="seller-form"><label>Product name<input name="name" required maxlength="160"></label><label>Price (₦)<input name="price" type="number" min="1" step="1" required></label><label>Stock quantity<input name="stock" type="number" min="0" step="1" value="1" required></label><div class="wide seller-image-upload"><label for="sellerProductImage">Product photos (up to 5)</label><input id="sellerProductImage" name="product_images" type="file" accept="image/*" multiple hidden><button type="button" id="chooseSellerProductImage" class="secondary">Choose up to 5 photos from phone gallery</button><span id="sellerProductImageName" class="account-note">No photo selected</span></div><label class="wide">Description<textarea name="description" rows="3" required></textarea></label><div class="wide"><button type="submit">Publish product</button></div></form><p id="sellerProductMessage" class="account-note" role="status"></p><h3>Your products</h3><div id="sellerProductsList" class="account-note">Loading products…</div>':'')+
     '';
+  }
+  const bankSelect=$('sellerBankCode'),bankNameInput=$('sellerBankName'),bankListMessage=$('sellerBankListMessage');
+  if(bankSelect){
+   try{
+    const bankResponse=await fetch(URL+'/functions/v1/seller-banks',{headers,cache:'no-store'});
+    const bankPayload=await bankResponse.json().catch(()=>({}));
+    if(!bankResponse.ok||!Array.isArray(bankPayload.banks))throw Error(bankPayload.error||'Bank list unavailable');
+    const banks=bankPayload.banks;
+    const priorCode=String(profile?.bank_code||'');
+    const priorName=String(profile?.bank_name||'').trim().toLowerCase();
+    const matched=banks.find(b=>b.code===priorCode)||banks.find(b=>b.name.trim().toLowerCase()===priorName);
+    bankSelect.innerHTML='<option value="">Choose your bank</option>'+banks.map(b=>'<option value="'+escVal(b.code)+'">'+escVal(b.name)+'</option>').join('');
+    if(matched)bankSelect.value=matched.code;
+    if(bankNameInput)bankNameInput.value=matched?matched.name:'';
+    bankSelect.addEventListener('change',()=>{const selected=banks.find(b=>b.code===bankSelect.value);if(bankNameInput)bankNameInput.value=selected?selected.name:'';});
+    if(bankListMessage)bankListMessage.textContent=banks.length+' supported Nigerian banks loaded. Select the bank holding your account.';
+   }catch(bankError){
+    bankSelect.innerHTML='<option value="">Bank list could not load</option>';bankSelect.disabled=true;
+    if(bankListMessage)bankListMessage.textContent=bankError.message||'Could not load bank directory. Refresh and try again.';
+   }
   }
   const profileForm=document.getElementById('sellerProfileForm');
   profileForm?.addEventListener('submit',async e=>{
