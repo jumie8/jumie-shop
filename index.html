@@ -1015,25 +1015,12 @@ document.getElementById("flutterwaveForm").addEventListener("submit", async func
         saved_at: Date.now()
       }));
     } catch (_) {}
-    // Provide an explicit hosted-checkout link as a fallback for mobile browsers
-    // and embedded webviews that suppress or stall automatic top-level redirects.
+    // Preserve the original JUMIE checkout experience: one checkout button
+    // and an automatic redirect to Flutterwave, without extra fallback controls.
     const safeCheckoutUrl = new window.URL(checkoutLink, window.location.href);
     if (safeCheckoutUrl.protocol !== "https:") throw new Error("Flutterwave returned an invalid secure checkout link.");
-    message.textContent = "Checkout is ready. If you are not redirected automatically, tap the button below to open Flutterwave.";
-    const fallbackLink = document.createElement("a");
-    fallbackLink.href = safeCheckoutUrl.href;
-    fallbackLink.target = "_blank";
-    fallbackLink.rel = "noopener noreferrer";
-    fallbackLink.textContent = "Open Flutterwave secure checkout";
-    fallbackLink.style.cssText = "display:block;margin-top:14px;padding:16px;background:#f58220;color:#fff;text-align:center;font-weight:700;border-radius:10px;text-decoration:none;";
-    message.appendChild(fallbackLink);
-    button.textContent = "Open Flutterwave checkout";
-    button.disabled = false;
-    button.onclick = () => { window.location.assign(safeCheckoutUrl.href); };
-    // Try a normal top-level redirect; visible fallback remains if the webview blocks it.
-    try { window.location.assign(safeCheckoutUrl.href); } catch (redirectError) {
-      console.warn("Automatic checkout navigation was blocked; use the visible checkout link.", redirectError);
-    }
+    message.textContent = "Checkout created. Redirecting to Flutterwave...";
+    window.location.href = safeCheckoutUrl.href;
   } catch (error) {
     message.textContent = "Payment setup error: " + error.message;
     button.disabled = false;
