@@ -983,12 +983,13 @@ document.addEventListener('click',async e=>{
  try{
   const session=await getFreshCustomerSession();
   if(!session?.access_token)throw Error('Please log in again as the JUMIE admin.');
-  const response=await fetch(URL+'/rest/v1/orders?id=eq.'+encodeURIComponent(orderId)+'&payment_status=eq.paid',{
-   method:'PATCH',
-   headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},
-   body:JSON.stringify({status:'Delivered',delivered_at:new Date().toISOString(),updated_at:new Date().toISOString()})
+  const response=await fetch(URL+'/rest/v1/rpc/mark_order_delivered',{
+   method:'POST',
+   headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
+   body:JSON.stringify({p_order_id:orderId})
   });
-  if(!response.ok)throw Error('Could not update this order (HTTP '+response.status+').');
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.success!==true)throw Error(result.message||result.error||'Could not mark this order delivered (HTTP '+response.status+').');
   await loadAdminOrders();
   await loadJumieAdminSupport();
  }catch(error){alert(error.message);button.disabled=false;button.textContent='Mark as Delivered'}
