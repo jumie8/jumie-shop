@@ -834,6 +834,22 @@ async function loadSellerCenter(){
    });
    const list=$('sellerProductsList');
    list.innerHTML=productRows.length?productRows.map(p=>'<div class="row"><span><b>'+esc(p.name)+'</b><br><span class="hint">'+money(p.price)+' · Stock: '+esc(p.stock)+'</span></span></div>').join(''):'No products listed yet.';
+   // Seller-scoped paid orders: only expose buyer contact and delivery address
+   // for purchases containing this seller's own item.
+   const deliveriesHost=document.createElement('section');
+   deliveriesHost.id='sellerCustomerDeliveries';
+   deliveriesHost.innerHTML='<h3>🛵 Customer orders to deliver</h3><p class="account-note">Loading paid orders for your products…</p>';
+   list.parentNode.insertBefore(deliveriesHost,list.nextSibling);
+   const deliveriesRes=await fetch(URL+'/rest/v1/orders?select=id,order_number,customer_name,customer_email,phone,delivery_address,city,state,total,currency,payment_status,status,paid_at,created_at,order_items!inner(seller_id,product_name,quantity,subtotal)&order_items.seller_id=eq.'+encodeURIComponent(profile.id)+'&payment_status=eq.paid&order=paid_at.desc.nullslast,created_at.desc',{headers,cache:'no-store'});
+   if(!deliveriesRes.ok)throw Error('Could not load customer delivery details (HTTP '+deliveriesRes.status+'). '+(await deliveriesRes.text()).slice(0,180));
+   const deliveryOrders=await deliveriesRes.json();
+   deliveriesHost.innerHTML='<h3>🛵 Customer orders to deliver ('+deliveryOrders.length+')</h3><p class="account-note">These are paid orders containing your products. Use the customer details only to fulfil this order.</p>'+
+    (deliveryOrders.length?deliveryOrders.map(o=>{
+     const ownItems=o.order_items||[];
+     const address=[o.delivery_address,o.city,o.state].filter(Boolean).join(', ');
+     const when=o.paid_at||o.created_at;
+     return '<article class="seller-item" style="margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px"><div class="row"><b>Order '+esc(o.order_number||o.id)+'</b><b>'+money(o.total||ownItems.reduce((n,it)=>n+Number(it.subtotal||0),0))+'</b></div><p><b>Customer:</b> '+esc(o.customer_name||'Not provided')+'<br><b>Phone:</b> '+(o.phone?'<a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a>':'Not provided')+'<br><b>Email:</b> '+(o.customer_email?'<a href="mailto:'+esc(o.customer_email)+'">'+esc(o.customer_email)+'</a>':'Not provided')+'<br><b>Delivery address:</b> '+esc(address||'Not provided')+'<br><b>Paid:</b> '+(when?new Date(when).toLocaleString('en-NG'):'Date unavailable')+'<br><b>Order status:</b> '+esc(o.status||'Processing')+'</p><b>Your items in this order</b><ul>'+ownItems.map(it=>'<li>'+esc(it.product_name||'Product')+' × '+esc(it.quantity)+' — '+money(it.subtotal||0)+'</li>').join('')+'</ul></article>';
+    }).join(''):'<p class="account-note">No paid customer orders for your products yet.</p>');
   }
   await loadAdminSellerPanel(session);
  }catch(e){target.innerHTML='<p class="account-note">'+esc(e.message)+'</p>'}
