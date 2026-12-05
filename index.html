@@ -828,9 +828,16 @@ async function loadSellerCenter(){
      const result=await response.json().catch(()=>({}));
      if(!response.ok)throw Error(result.error||'Withdrawal request failed');
      const message=result.message||'Withdrawal request accepted and is being processed.';
-     await loadSellerCenter();
-     const refreshedMessage=$('sellerPayoutMessage');
-     if(refreshedMessage)refreshedMessage.textContent=message;
+     btn.textContent=result.status==='processing'?'Payout processing':'Payout requested';
+     btn.disabled=true;
+     if(msg)msg.textContent=message;
+     // Do not keep the submit button spinning while the seller dashboard refreshes
+     // (bank-directory/wallet refreshes can be slower than the accepted payout call).
+     loadSellerCenter().then(()=>{
+      const refreshedMessage=$('sellerPayoutMessage');
+      if(refreshedMessage)refreshedMessage.textContent=message;
+     }).catch(()=>{});
+     return;
     }catch(err){
      const currentMessage=$('sellerPayoutMessage');
      if(currentMessage)currentMessage.textContent=err.message||'Withdrawal could not be initiated.';
