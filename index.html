@@ -793,14 +793,26 @@ async function loadSellerCenter(){
    }else{walletArea.innerHTML='<p class="account-note">Purchase alerts could not load. Please refresh or check seller notification permissions.</p>'+walletArea.innerHTML;}
    const payoutForm=$('sellerPayoutForm');
    payoutForm?.addEventListener('submit',async e=>{
-    e.preventDefault();const btn=payoutForm.querySelector('button');btn.disabled=true;btn.textContent='Submitting…';
+    e.preventDefault();
+    const btn=payoutForm.querySelector('button');btn.disabled=true;btn.textContent='Sending to bank…';
     const msg=$('sellerPayoutMessage');
     try{
-     const response=await fetch(URL+'/rest/v1/seller_payout_requests',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({seller_id:profile.id,amount:Number(new FormData(payoutForm).get('amount'))})});
-     if(!response.ok)throw Error((await response.text()).slice(0,240)||'Payout request failed');
-     msg.textContent='Payout request submitted. Your available balance has been reserved while JUMIE reviews it.';
+     const response=await fetch(URL+'/functions/v1/seller-withdraw',{
+      method:'POST',
+      headers:{...headers,'Content-Type':'application/json'},
+      body:JSON.stringify({seller_id:profile.id,amount:Number(new FormData(payoutForm).get('amount'))})
+     });
+     const result=await response.json().catch(()=>({}));
+     if(!response.ok)throw Error(result.error||'Withdrawal request failed');
+     const message=result.message||'Withdrawal request accepted and is being processed.';
      await loadSellerCenter();
-    }catch(err){msg.textContent=err.message;btn.disabled=false;btn.textContent='Request payout'}
+     const refreshedMessage=$('sellerPayoutMessage');
+     if(refreshedMessage)refreshedMessage.textContent=message;
+    }catch(err){
+     const currentMessage=$('sellerPayoutMessage');
+     if(currentMessage)currentMessage.textContent=err.message||'Withdrawal could not be initiated.';
+     btn.disabled=false;btn.textContent='Request payout';
+    }
    });
    const productForm=$('sellerProductForm');
    const productImageInput=$('sellerProductImage');
