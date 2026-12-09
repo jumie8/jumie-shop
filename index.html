@@ -291,6 +291,7 @@ main{max-width:1360px}
 .jumie-message-thread{max-height:430px;overflow:auto;padding:12px;background:#f7f8fa;border-radius:12px}.jumie-message-thread .seller-item{max-width:88%;border-radius:14px!important;background:#fff!important;box-shadow:0 2px 8px #18202c08}.jumie-message-thread .seller-item b{color:#d96a00}.jumie-message-thread .seller-item p{white-space:pre-wrap;overflow-wrap:anywhere}.jumie-message-thread .seller-item small{color:#68717d}.jumie-message-thread .seller-item:has(b:first-child){border-color:#e9edf2!important}.jumieCustomerSupport form textarea{border-radius:12px;padding:12px}.jumieCustomerSupport form button{background:#f79000;border-radius:10px;color:white;font-weight:700}@media(max-width:600px){.jumie-message-thread{max-height:52vh}.jumie-message-thread .seller-item{max-width:94%}}/* Classified marketplace mode */
 #cartView{display:none!important}
 .jumie-flash-add:disabled,.add:disabled{opacity:.55;cursor:not-allowed}
+.listing-meta{font-size:11px;color:#68717b;margin:0 0 10px;line-height:1.35}.classified-contact-note{font-size:12px;color:#5b6470;background:#fff;border:1px solid #e7e9ee;border-radius:8px;padding:10px;margin:10px 0}
 </style>
 
 <style>
@@ -736,21 +737,16 @@ async function loadSellerCenter(){
   const rows=await res.json(),profile=rows[0]||null;
   const escVal=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const form=(p)=>'<form id="sellerProfileForm" class="seller-form">'+
-   '<label>Store name<input name="store_name" required maxlength="100" value="'+escVal(p?.store_name)+'" placeholder="Your business/store name"></label>'+
-   '<label>Phone number<input name="phone" required value="'+escVal(p?.phone)+'" placeholder="080..."></label>'+
-   '<label>Bank<select name="bank_code" id="sellerBankCode" required><option value="">Loading supported banks…</option></select></label>'+
-   '<input type="hidden" name="bank_name" id="sellerBankName" value="'+escVal(p?.bank_name)+'">'+
-   '<p id="sellerBankListMessage" class="account-note">Select your bank from Flutterwave’s supported bank list.</p>'+
-
-   '<label>Account name<input name="account_name" required value="'+escVal(p?.account_name)+'" placeholder="Account holder name"></label>'+
-   '<label>Account number<input name="account_number" required inputmode="numeric" maxlength="10" value="'+escVal(p?.account_number)+'" placeholder="10-digit account number"></label>'+
-   '<div class="wide"><button type="submit">'+(p?'Save store and bank details':'Apply to become a seller')+'</button></div></form>';
+   '<label>Display name / store name<input name="store_name" required maxlength="100" value="'+escVal(p?.store_name)+'" placeholder="Your name or business name"></label>'+
+   '<label>Contact phone<input name="phone" required value="'+escVal(p?.phone)+'" placeholder="080..."></label>'+
+   '<p class="account-note wide">JUMIE Classifieds connects buyers and sellers directly. Agree payment and delivery with the other party; JUMIE does not collect the sale payment.</p>'+
+   '<div class="wide"><button type="submit">'+(p?'Save profile':'Create seller profile')+'</button></div></form>';
   if(!profile){
    target.innerHTML='<p class="account-note">Create your seller profile to start selling on JUMIE. Applications require admin approval before you can list products or earn payouts.</p>'+form(null)+'<p id="sellerProfileMessage" class="account-note" role="status"></p>';
   }else{
    target.innerHTML='<div><b>'+esc(profile.store_name)+'</b> &nbsp; <span class="seller-pill '+esc(profile.status)+'">'+esc(profile.status.toUpperCase())+'</span></div>'+
     '<p class="account-note">Seller account created '+(profile.created_at?new Date(profile.created_at).toLocaleDateString('en-NG'):'')+'. '+(profile.status==='approved'?'Your store is approved.':'Your store must be approved by JUMIE before you can list products and withdraw earnings.')+'</p>'+
-    '<details><summary><b>Store and bank details</b></summary>'+form(profile)+'</details><p id="sellerProfileMessage" class="account-note" role="status"></p>'+
+    '<details><summary><b>Seller profile details</b></summary>'+form(profile)+'</details><p id="sellerProfileMessage" class="account-note" role="status"></p>'+
     (profile.status==='approved'?'<div id="sellerWalletArea"><h3>💰 Your Seller Wallet</h3><p class="account-note">Loading wallet…</p></div><h3>➕ Add a product</h3><form id="sellerProductForm" class="seller-form"><label>Product name<input name="name" required maxlength="160"></label><label>Price (₦)<input name="price" type="number" min="1" step="1" required></label><label>Stock quantity<input name="stock" type="number" min="0" step="1" value="1" required></label><label>Category<select name="category" required><option>Phones</option><option>Electronics</option><option>Fashion</option><option>Beauty</option><option>Home & Kitchen</option><option>Vehicles</option><option>Property</option><option>Services</option><option>Other</option></select></label><label>Item condition<select name="item_condition" required><option>New</option><option selected>Used</option><option>Refurbished</option></select></label><label>State<input name="state" maxlength="60" placeholder="e.g. Delta" required></label><label>City / area<input name="city" maxlength="80" placeholder="e.g. Asaba" required></label><label class="wide"><input type="checkbox" name="negotiable" value="true"> Price is negotiable</label><div class="wide seller-image-upload"><label for="sellerProductImage">Product photos (up to 5)</label><input id="sellerProductImage" name="product_images" type="file" accept="image/*" multiple hidden><button type="button" id="chooseSellerProductImage" class="secondary">Choose up to 5 photos from phone gallery</button><span id="sellerProductImageName" class="account-note">No photo selected</span></div><label class="wide">Description<textarea name="description" rows="3" required></textarea></label><div class="wide"><button type="submit">Publish product</button></div></form><p id="sellerProductMessage" class="account-note" role="status"></p><h3>Your products</h3><div id="sellerProductsList" class="account-note">Loading products…</div>':'')+
     '';
   }
