@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f47b20"><meta name="description" content="Shop phones, fashion, electronics, beauty and home essentials on JUMIE. Great finds, secure checkout and convenient shopping across Nigeria.">
-<title>JUMIE | Shop Phones, Fashion, Electronics & More</title>
+<meta name="theme-color" content="#f47b20"><meta name="description" content="Buy and sell items on JUMIE Classifieds. Contact sellers directly, ask questions and negotiate across Nigeria.">
+<title>JUMIE Classifieds | Buy & Sell Across Nigeria</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <style>
 :root{--orange:#f68b1f;--deep:#e86b00;--ink:#282a2e;--muted:#737982;--bg:#f4f5f8;--line:#e8e9ed;--green:#168b45}
@@ -359,9 +359,9 @@ main{max-width:1360px}
 <form class="search" id="searchForm"><input id="search" type="search" placeholder="Search for products, brands and more" aria-label="Search products"><button type="submit">SEARCH</button></form>
 <button class="headlink" onclick="showView('account')"><span>♙</span> <i>Account</i></button>
 
-<button class="headlink" onclick="showView('cart')"><span>🛒</span> <i>Cart</i> <b id="count">0</b></button>
+<button class="headlink" onclick="showView('account');document.getElementById('sellerCenter')?.scrollIntoView({behavior:'smooth'})"><span>＋</span> <i>Post Ad</i></button>
 </div></header>
-<nav class="jumie-nav"><div><a href="#categories">☰ All Categories</a><a href="#flash">⚡ Flash Deals</a><a href="#products">Top Products</a><a href="#benefits">Why Shop JUMIE</a></div></nav>
+<nav class="jumie-nav"><div><a href="#categories">☰ All Categories</a><a href="#flash">⭐ Featured Listings</a><a href="#products">Top Products</a><a href="#benefits">Why Shop JUMIE</a></div></nav>
 <div class="jumie-drawer" id="jumieDrawer"><div class="jumie-drawer-box"><div class="jumie-drawer-top"><b>Shop by Category</b><button id="jumieMenuClose" aria-label="Close">×</button></div><button data-category="phones">📱 Phones & Tablets</button><button data-category="fashion">👗 Fashion & Clothing</button><button data-category="beauty">💄 Beauty & Personal Care</button><button data-category="home">🏠 Home & Kitchen</button><button data-category="electronics">💻 Electronics</button><button data-category="all">🛍️ All Products</button></div></div>
 <main><div class="app-view active" id="homeView">
 <section class="jumie-home-hero">
@@ -453,17 +453,17 @@ main{max-width:1360px}
 <nav class="bottomnav" aria-label="Main navigation">
 <button class="active" data-view="home"><span>⌂</span>Home</button>
 <button data-view="categories"><span>▦</span>Categories</button>
-<button data-view="cart"><span>🛒<b class="nav-count" id="navCartCount">0</b></span>Cart</button>
+<button data-view="account"><span>＋</span>Post Ad</button>
 <button data-view="wishlist"><span>♡</span>Wishlist</button>
 <button data-view="account"><span>♙</span>Account</button>
 </nav>
-<footer>© <span id="year"></span> JUMIE Online Shopping. Shop Smart • Live Better.</footer>
+<footer>© <span id="year"></span> JUMIE Classifieds. Buy • Sell • Connect directly.</footer>
 <script>
 const URL='https://vwiohwwquxiqytqcbwtj.supabase.co',KEY='sb_publishable_FGJ4Xs5dl5XMc3xrVULLTQ_x8c1cGwp';let products=[],cart=(()=>{try{return JSON.parse(localStorage.getItem('jumieCart')||'[]').filter(x=>x&&x.id!=null&&Number(x.qty)>0).map(x=>({...x,qty:Math.max(1,Math.floor(Number(x.qty))),price:Number(x.price)||0}));}catch{return [];}})(),activeCategory='all',wishlist=JSON.parse(localStorage.getItem('jumieWishlist')||'[]'),recentlyViewed=JSON.parse(localStorage.getItem('jumieRecent')||'[]');
 const $=id=>document.getElementById(id),money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function icon(n){n=(n||'').toLowerCase();if(/iphone|phone|samsung|tecno|infinix|pixel|redmi/.test(n))return'📱';if(/laptop|computer/.test(n))return'💻';if(/ear|airpod|speaker/.test(n))return'🎧';if(/watch/.test(n))return'⌚';return'🛍️';}
-function render(){let q=$('search').value.toLowerCase().trim(),list=products.filter(p=>{const hay=((p.name||'')+' '+(p.description||'')).toLowerCase();const matchesSearch=hay.includes(q);const terms={phones:['phone','iphone','samsung','tecno','infinix','tablet'],fashion:['fashion','dress','shirt','shoe','bag','clothing'],beauty:['beauty','makeup','skin','hair','perfume'],home:['home','kitchen','cook','chair','bed','appliance'],electronics:['laptop','computer','electronic','speaker','headphone','watch']};const matchesCategory=activeCategory==='all'||(terms[activeCategory]||[]).some(t=>hay.includes(t));return matchesSearch&&matchesCategory;});const sort=$('productSort')?.value||'recommended';if(sort==='price-low')list.sort((a,b)=>Number(a.price)-Number(b.price));if(sort==='price-high')list.sort((a,b)=>Number(b.price)-Number(a.price));if(sort==='name')list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));$('products').innerHTML=list.length?list.map(p=>`<article class="product"><button class="wishlist-toggle" data-wish-id="${esc(p.id)}" aria-label="Save to wishlist">♡</button>${(p.image_url||p.image_urls?.[0])?`<img src="${esc(p.image_url||p.image_urls?.[0])}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(p.name)}</div>`}<div class="info"><h3>${esc(p.name)}</h3><p class="price">${money(p.price)}</p><p class="stock">${p.stock==null||p.stock===''?'Availability to be confirmed':Number(p.stock)>0?p.stock+' available':'Out of stock'}</p><button class="add" data-id="${esc(p.id)}" ${p.stock!=null&&p.stock!==''&&Number(p.stock)<=0?'disabled':''}>🛒 Add to Cart</button></div></article>`).join(''):'<p>No products found.</p>';/* Add-to-cart clicks are handled once by the document-level listener below. */document.querySelectorAll('[data-wish-id]').forEach(b=>{b.classList.toggle('saved',wishlist.includes(String(b.dataset.wishId)));b.onclick=()=>toggleWish(b.dataset.wishId)});}
+function render(){let q=$('search').value.toLowerCase().trim(),list=products.filter(p=>{const hay=((p.name||'')+' '+(p.description||'')).toLowerCase();const matchesSearch=hay.includes(q);const terms={phones:['phone','iphone','samsung','tecno','infinix','tablet'],fashion:['fashion','dress','shirt','shoe','bag','clothing'],beauty:['beauty','makeup','skin','hair','perfume'],home:['home','kitchen','cook','chair','bed','appliance'],electronics:['laptop','computer','electronic','speaker','headphone','watch']};const matchesCategory=activeCategory==='all'||(terms[activeCategory]||[]).some(t=>hay.includes(t));return matchesSearch&&matchesCategory;});const sort=$('productSort')?.value||'recommended';if(sort==='price-low')list.sort((a,b)=>Number(a.price)-Number(b.price));if(sort==='price-high')list.sort((a,b)=>Number(b.price)-Number(a.price));if(sort==='name')list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));$('products').innerHTML=list.length?list.map(p=>`<article class="product"><button class="wishlist-toggle" data-wish-id="${esc(p.id)}" aria-label="Save to wishlist">♡</button>${(p.image_url||p.image_urls?.[0])?`<img src="${esc(p.image_url||p.image_urls?.[0])}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(p.name)}</div>`}<div class="info"><h3>${esc(p.name)}</h3><p class="price">${money(p.price)}</p><p class="stock">${p.stock==null||p.stock===''?'Availability to be confirmed':Number(p.stock)>0?p.stock+' available':'Out of stock'}</p><button class="add" data-message-seller="${esc(p.id)}" ${p.seller_id?'':'disabled'}>${p.seller_id?'💬 Message Seller':'Seller contact unavailable'}</button></div></article>`).join(''):'<p>No products found.</p>';/* Add-to-cart clicks are handled once by the document-level listener below. */document.querySelectorAll('[data-wish-id]').forEach(b=>{b.classList.toggle('saved',wishlist.includes(String(b.dataset.wishId)));b.onclick=()=>toggleWish(b.dataset.wishId)});}
 function renderFlashDeals(){
  const target=$('flashProducts');if(!target)return;
  if(!products.length){target.innerHTML='<div class="jumie-flash-loading">No products are available for today’s featured picks yet.</div>';return}
