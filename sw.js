@@ -8,7 +8,7 @@ self.addEventListener("fetch", event => {
  if(request.mode==="navigate") {
   event.respondWith((async()=>{ const cache=await caches.open(CACHE_NAME);
    try { const response=await fetch(request); if(response&&response.ok){await cache.put(request,response.clone());await cache.put(new URL("./",self.location).href,response.clone());} return response; }
-   catch { return (await caches.match(request))||(await caches.match(new URL("./",self.location).href))||new Response("JUMIE is offline. Please reconnect and refresh.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}}); }
+   catch { return (await caches.match(request))||(await caches.match(new URL("./",self.location).href))||new Response("ALTARING is offline. Please reconnect and refresh.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}}); }
   })()); return;
  }
  event.respondWith((async()=>{try{const response=await fetch(request);if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(request,response.clone());}return response;}catch{return(await caches.match(request))||new Response("",{status:504});}})());
