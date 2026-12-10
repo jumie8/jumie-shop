@@ -931,7 +931,6 @@ document.addEventListener('click',async e=>{
   const result=await response.json().catch(()=>({}));
   if(!response.ok||result.success!==true)throw Error(result.message||result.error||'Could not mark this order delivered (HTTP '+response.status+').');
   await loadAdminOrders();
-  await 
  }catch(error){alert(error.message);button.disabled=false;button.textContent='Mark as Delivered'}
 });
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='refreshAdminOrders')loadAdminOrders()});
