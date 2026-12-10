@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f47b20"><meta name="description" content="Buy and sell across Nigeria on JUMIE Classifieds. Discoverr local listings and contact sellers.">
+<meta name="theme-color" content="#f47b20"><meta name="description" content="Buy and sell across Nigeria on JUMIE Classifieds. Discover local listings and contact sellers.">
 <title>JUMIE Classifieds | Buy & Sell Across Nigeria</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <style>
@@ -375,7 +375,7 @@ body{font-family:Inter,Arial,Helvetica,sans-serif;background:#f4f6f8;color:#1f29
 <form class="search" id="searchForm"><input id="search" type="search" placeholder="Search for cars, phones, property and more" aria-label="Search products"><button type="submit">SEARCH</button></form>
 <button class="headlink" onclick="showView('account')"><span>♙</span> <i>Account</i></button>
 
-<button class="headlink" onclick="showView('account');document.getElementById('sellerCenter')?.scrollIntoView({behavior:'smooth'})"><span>＋</span> <i>Post Ad</i></button>
+<button class="headlink" onclick="showView('account');document.getElementById('account')?.scrollIntoView({behavior:'smooth'})"><span>＋</span> <i>Post Ad</i></button>
 </div></header>
 <nav class="jumie-nav"><div><a href="#categories">☰ All Categories</a><a href="#flash">⭐ Featured Listings</a><a href="#products">Latest Ads</a><a href="#benefits">Why JUMIE Classifieds</a></div></nav>
 <div class="jumie-drawer" id="jumieDrawer"><div class="jumie-drawer-box"><div class="jumie-drawer-top"><b>Browse Categories</b><button id="jumieMenuClose" aria-label="Close">×</button></div><button data-category="phones">📱 Phones & Tablets</button><button data-category="fashion">👗 Fashion & Clothing</button><button data-category="beauty">💄 Beauty & Personal Care</button><button data-category="home">🏠 Home & Kitchen</button><button data-category="electronics">💻 Electronics</button><button data-category="all">🛍️ All Products</button></div></div>
@@ -403,7 +403,7 @@ body{font-family:Inter,Arial,Helvetica,sans-serif;background:#f4f6f8;color:#1f29
 <button data-category="all" class="active">All ads</button><button data-category="phones">Phones</button><button data-category="fashion">Fashion</button><button data-category="electronics">Electronics</button><button data-category="home">Home</button><button data-category="beauty">Beauty</button><button data-view="wishlist">♡ My Wishlist</button>
 </section>
 
-<section class="promo-tiles"><div class="tile"><div><b>GREAT LOCAL FINDS</b><small>Browse items near you</small></div><span>🎁</span></div><div class="tile"><div><b>CHAT WITH SELLERS</b><small>Contact sellers directly</small></div><span>🔒</span></div><div class="tile"><div><b>JUMIE PICKS</b><small>Discoverr popular listings</small></div><span>🛍️</span></div></section>
+<section class="promo-tiles"><div class="tile"><div><b>GREAT LOCAL FINDS</b><small>Browse items near you</small></div><span>🎁</span></div><div class="tile"><div><b>CHAT WITH SELLERS</b><small>Contact sellers directly</small></div><span>🔒</span></div><div class="tile"><div><b>JUMIE PICKS</b><small>Discover popular listings</small></div><span>🛍️</span></div></section>
 
 <section class="section"><div class="sectionhead"><h2>Find ads near you</h2><a href="#products">VIEW ALL ADS　›</a></div><div class="status" id="status">Loading active ads…</div>
 <div class="product-toolbar"><div class="product-filters"><button class="active" data-category="all">All ads</button><button data-category="phones">Phones</button><button data-category="fashion">Fashion</button><button data-category="electronics">Electronics</button><button data-category="home">Home</button><button data-category="beauty">Beauty</button><button data-view="wishlist">♡ My Wishlist</button></div><select id="productSort" aria-label="Sort products"><option value="recommended">Featured & newest</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="name">Name: A to Z</option></select></div><div class="jumie-extra-filters" aria-label="More listing filters"><input id="filterLocation" placeholder="State or city" aria-label="Filter by state or city"><input id="filterMinPrice" type="number" min="0" placeholder="Min ₦" aria-label="Minimum price"><input id="filterMaxPrice" type="number" min="0" placeholder="Max ₦" aria-label="Maximum price"><select id="filterCondition" aria-label="Condition"><option value="">Any condition</option><option value="new">New</option><option value="used">Used</option><option value="refurbished">Refurbished</option></select><button id="clearAdFilters" type="button">Clear filters</button></div><div class="jumie-saved-search-tools"><button type="button" id="saveCurrentSearch">＋ Save this search</button><div id="savedSearches" aria-live="polite"></div></div>
@@ -412,9 +412,9 @@ body{font-family:Inter,Arial,Helvetica,sans-serif;background:#f4f6f8;color:#1f29
  <div class="jumie-flash-head"><div><span class="jumie-flash-kicker">DON'T MISS OUT</span><h2>⭐ Featured ads</h2><div class="jumie-flash-timer">Featured listings <b id="jumieFlashTimer">00h : 00m : 00s</b></div></div><a href="#flashProducts">See All　→</a></div>
  <div class="jumie-flash-track" id="flashProducts"><div class="jumie-flash-loading">Loading today's deals…</div></div>
 </section></section>
-<section class="jumie-hot section" id="hotDeals"><div class="jumie-hot-head"><div><h2>Recently posted ads</h2><p>Discoverr recently posted listings on JUMIE Classifieds</p></div><a href="#hotDealProducts">→</a></div><div class="jumie-hot-track" id="hotDealProducts"><div class="jumie-flash-loading">Loading deals…</div></div></section>
-<a class="jumie-second-chance" href="#products"><div><b>JUMLA SECOND CHANCE</b><strong>Buy and sell across Nigeria</strong><small>Discoverr selected deals and everyday essentials</small><span>Explore deals →</span></div><div class="second-chance-art">🎁</div></a>
-<section class="section panel"><div class="sectionhead"><h2>Buy and sell locally on JUMIE</h2></div><div class="benefits" id="benefits"><div>📍 Local listings<small>Discoverr ads by city and state</small></div><div>🤝 Deal directly<small>Agree payment and delivery with the other party</small></div><div>🛡️ Be safety-aware<small>Meet safely and verify items before paying</small></div></div></section>
+<section class="jumie-hot section" id="hotDeals"><div class="jumie-hot-head"><div><h2>Recently posted ads</h2><p>Discover recently posted listings on JUMIE Classifieds</p></div><a href="#hotDealProducts">→</a></div><div class="jumie-hot-track" id="hotDealProducts"><div class="jumie-flash-loading">Loading deals…</div></div></section>
+<a class="jumie-second-chance" href="#products"><div><b>JUMIE CLASSIFIEDS</b><strong>Buy and sell across Nigeria</strong><small>Discover selected deals and everyday essentials</small><span>Explore deals →</span></div><div class="second-chance-art">🎁</div></a>
+<section class="section panel"><div class="sectionhead"><h2>Buy and sell locally on JUMIE</h2></div><div class="benefits" id="benefits"><div>📍 Local listings<small>Discover ads by city and state</small></div><div>🤝 Deal directly<small>Agree payment and delivery with the other party</small></div><div>🛡️ Be safety-aware<small>Meet safely and verify items before paying</small></div></div></section>
 </div>
 <section class="app-view" id="categoriesView">
  <div class="mobile-page-title"><h1>Categories</h1><p>Browse products by department</p></div>
