@@ -1,7 +1,7 @@
 {
-  "name": "JUMIE Online Shopping",
-  "short_name": "JUMIE",
-  "description": "Shop smart. Live better. Discover products at JUMIE Online Shopping.",
+  "name": "ALTARING Marketplace",
+  "short_name": "ALTARING",
+  "description": "Shop smart. Live better. Discover products at ALTARING Marketplace.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
