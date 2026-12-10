@@ -1,4 +1,4 @@
-/* JUMIE storefront enhancements — preserves existing Supabase and Flutterwave checkout */
+/* ALTARING storefront enhancements — preserves existing Supabase and Flutterwave checkout */
 (function(){
   'use strict';
   const $ = id => document.getElementById(id);
@@ -125,7 +125,7 @@
     if(view){
       const p=products.find(x=>String(x.id)===String(view.dataset.jumieView));if(!p)return;
       recent=[String(p.id),...recent.filter(x=>x!==String(p.id))].slice(0,8);persist();
-      $('jumieProductDetails').innerHTML=(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'<div style="font-size:80px;text-align:center;padding:25px">🛍️</div>')+'<h2>'+esc(p.name)+'</h2><p style="font-size:21px;font-weight:800;color:#d45b00">'+money(p.price)+'</p><p>'+esc(p.description||'Product details available from JUMIE Store.')+'</p><p class="hint">'+(Number(p.stock||0)>0?Number(p.stock)+' in stock':'Out of stock')+'</p><button type="button" class="checkout" id="jumieModalAdd" '+(Number(p.stock||0)<=0?'disabled':'')+'>Add to Cart</button>';
+      $('jumieProductDetails').innerHTML=(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'<div style="font-size:80px;text-align:center;padding:25px">🛍️</div>')+'<h2>'+esc(p.name)+'</h2><p style="font-size:21px;font-weight:800;color:#d45b00">'+money(p.price)+'</p><p>'+esc(p.description||'Product details available from ALTARING Store.')+'</p><p class="hint">'+(Number(p.stock||0)>0?Number(p.stock)+' in stock':'Out of stock')+'</p><button type="button" class="checkout" id="jumieModalAdd" '+(Number(p.stock||0)<=0?'disabled':'')+'>Add to Cart</button>';
       modal.classList.add('open');$('jumieModalAdd').onclick=()=>{add(p.id);modal.classList.remove('open')};
     }
   });
