@@ -935,7 +935,7 @@ document.addEventListener('click',async e=>{
  }catch(error){alert(error.message);button.disabled=false;button.textContent='Mark as Delivered'}
 });
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='refreshAdminOrders')loadAdminOrders()});
-document.addEventListener('click',e=>{if(e.target&&e.target.id==='refreshSupportAdmin')});
+
 function showCustomer(){
  const s=readCustomerSession(),state=$('accountState'),form=$('accountForm');
  if(s&&s.user){loadAdminOrders();loadSellerCenter();state.innerHTML='<b>Signed in as '+esc(s.user.email||'JUMIE Classifieds customer')+'</b>';form.style.display='none';$('accountMessage').textContent='You are signed in. Your orders are available below.';let b=document.getElementById('accountLogout');if(!b){b=document.createElement('button');b.id='accountLogout';b.textContent='Log Out';b.onclick=()=>{localStorage.removeItem(AUTH_STORE);showCustomer();$('accountMessage').textContent='You have been signed out.'};state.appendChild(b)}loadCustomerOrders()}
