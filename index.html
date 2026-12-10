@@ -288,7 +288,7 @@ main{max-width:1360px}
  .account-panel{border-radius:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-.jumie-message-thread{max-height:430px;overflow:auto;padding:12px;background:#f7f8fa;border-radius:12px}.jumie-message-thread .seller-item{max-width:88%;border-radius:14px!important;background:#fff!important;box-shadow:0 2px 8px #18202c08}.jumie-message-thread .seller-item b{color:#d96a00}.jumie-message-thread .seller-item p{white-space:pre-wrap;overflow-wrap:anywhere}.jumie-message-thread .seller-item small{color:#68717d}.jumie-message-thread .seller-item:has(b:first-child){border-color:#e9edf2!important}.jumieCustomerSupport form textarea{border-radius:12px;padding:12px}.jumieCustomerSupport form button{background:#f79000;border-radius:10px;color:white;font-weight:700}@media(max-width:600px){.jumie-message-thread{max-height:52vh}.jumie-message-thread .seller-item{max-width:94%}}/* Classified marketplace mode */
+.jumie-message-thread{max-height:430px;overflow:auto;padding:12px;background:#f7f8fa;border-radius:12px}.jumie-message-thread .seller-item{max-width:88%;border-radius:14px!important;background:#fff!important;box-shadow:0 2px 8px #18202c08}.jumie-message-thread .seller-item b{color:#d96a00}.jumie-message-thread .seller-item p{white-space:pre-wrap;overflow-wrap:anywhere}.jumie-message-thread .seller-item small{color:#68717d}.jumie-message-thread .seller-item:has(b:first-child){border-color:#e9edf2!important}@media(max-width:600px){.jumie-message-thread{max-height:52vh}.jumie-message-thread .seller-item{max-width:94%}}/* Classified marketplace mode */
 #cartView{display:none!important}
 .jumie-flash-add:disabled,.add:disabled{opacity:.55;cursor:not-allowed}
 </style>
@@ -415,7 +415,7 @@ main{max-width:1360px}
  <div class="account-menu"><h3>Need Assistance?</h3><a href="#help">ⓘ　 Help & Support　›</a><h3>My JUMIE Account</h3><a href="#myOrders">▣　 Orders　›</a><a href="#reviews">▤　 Ratings & Reviews　›</a><a href="#vouchers">♧　 Vouchers　›</a><button data-view="wishlist">♡　 Wishlist　›</button><a href="#sellerCenterPanel">🏪　 Seller Centre　›</a><a href="#recent">◷　 Recently Viewed　›</a></div>
 <section class="account-panel" id="account"><h2>👤 Your JUMIE Account</h2><div id="accountState">Sign in or create an account to get started.</div><form id="accountForm"><input id="accountEmail" type="email" placeholder="Email address" autocomplete="email" required><input id="accountPassword" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password" minlength="6" required><button type="button" id="accountLogin">Log In</button><button type="button" id="accountSignup" class="secondary">Create Account</button></form><p class="account-note" id="accountMessage">Use an email address you can access. Never share your password or verification code.</p></section>
 <section class="account-panel" id="myOrders"><h2>📦 My Orders</h2><div id="customerOrders"><p class="account-note">Sign in to view your orders and delivery progress.</p></div></section>
-<section class="account-panel" id="help"><h2>💬 Live Chat with JUMIE Support</h2><p class="account-note">Need help with an order, payment or account? Send our support team a message.</p><div id="jumieCustomerSupport"><p class="account-note">Sign in to start a live chat with JUMIE.</p></div></section>
+
 
 
 <section class="account-panel seller-center" id="sellerCenterPanel" style="display:none">
@@ -429,7 +429,7 @@ main{max-width:1360px}
  <div id="adminSellerContent"></div>
 </section>
 
-<section class="account-panel" id="jumieSupportPanel" style="display:none"><h2>💬 JUMIE Live Chat — Admin</h2><p class="account-note">Reply to customer support messages here.</p><button type="button" id="refreshSupportAdmin" class="secondary">Refresh chats</button><div id="jumieSupportAdminList"><p class="account-note">Loading support chats…</p></div></section>
+
 <section class="account-panel" id="adminOrdersPanel" style="display:none"><h2>🛠️ JUMIE Online Shopping Admin — Paid Orders</h2><p class="account-note">Orders shown here are restricted by Supabase admin permissions.</p><button type="button" id="refreshAdminOrders" class="secondary">Refresh orders</button><div id="adminOrdersList"><p class="account-note">Loading admin access…</p></div></section>
 </div>
 <div class="app-view" id="cartView">
@@ -500,67 +500,7 @@ function renderWishlist(){const box=$('wishlistContent');if(!box)return;const re
 box.querySelectorAll('[data-wish-add]').forEach(b=>b.onclick=()=>add(b.dataset.wishAdd));box.querySelectorAll('[data-wish-remove]').forEach(b=>b.onclick=()=>toggleWish(b.dataset.wishRemove));}
 function categoryFor(p){const n=((p.name||'')+' '+(p.description||'')).toLowerCase();if(/phone|iphone|samsung|tecno|infinix|tablet/.test(n))return'Phones & Tablets';if(/fashion|dress|shirt|shoe|bag|clothing|watch/.test(n))return'Fashion';if(/beauty|makeup|skin|hair|perfume/.test(n))return'Health & Beauty';if(/laptop|computer|electronic|speaker|headphone|charger|power bank/.test(n))return'Electronics';if(/home|kitchen|cook|chair|bed|appliance|pillow/.test(n))return'Home & Office';if(/grocery|food|drink/.test(n))return'Groceries';return'Other Products'}
 function renderCategories(){const names=['Home & Office','Phones & Tablets','Fashion','Health & Beauty','Electronics','Computing','Grocery','Garden & Outdoors','Automobile','Sporting Goods','Other Products'];const tabs=$('categoryTabs'),content=$('categoryContent');if(!tabs||!content)return;const selected=window.jumieSelectedCategory||names[0];tabs.innerHTML=names.map(n=>'<button class="'+(selected===n?'active':'')+'" data-cat-tab="'+esc(n)+'">'+esc(n)+'</button>').join('');const groups=selected==='Home & Office'?['All Products','Home & Office','Appliances','Small Appliances']:selected==='Phones & Tablets'?['All Products','Smartphones','Tablets','Phone Accessories']:selected==='Fashion'?['All Products','Clothing','Shoes','Bags']:selected==='Health & Beauty'?['All Products','Beauty','Personal Care']:selected==='Electronics'?['All Products','Electronics','Accessories']:['All Products',selected];const subset=selected==='Home & Office'?products.filter(p=>['Home & Office','Other Products'].includes(categoryFor(p))):products.filter(p=>categoryFor(p)===selected);content.innerHTML=groups.map((g,i)=>'<section class="category-group"><h3>'+esc(g)+(i===0?'<span>›</span>':'<a href="#categoryProducts">See All</a>')+'</h3><div class="category-mini-grid">'+(i===0?subset.slice(0,3):subset.slice(i*3,(i+1)*3)).map(p=>'<button data-category-product="'+esc(p.id)+'">'+((p.image_url||p.image_urls?.[0])?'<img src="'+esc(p.image_url||p.image_urls?.[0])+'" alt="">':'<span>'+icon(p.name)+'</span>')+'<small>'+esc(p.name)+'</small></button>').join('')+'</div></section>').join('')||'<div class="empty-state">Products in this category will appear here as you add them to JUMIE.</div>';tabs.querySelectorAll('[data-cat-tab]').forEach(b=>b.onclick=()=>{window.jumieSelectedCategory=b.dataset.catTab;renderCategories()});content.querySelectorAll('[data-category-product]').forEach(b=>b.onclick=()=>{const p=products.find(x=>String(x.id)===b.dataset.categoryProduct);if(p){recentlyViewed=[String(p.id),...recentlyViewed.filter(x=>x!==String(p.id))].slice(0,6);localStorage.setItem('jumieRecent',JSON.stringify(recentlyViewed));showView('home');$('search').value=p.name;render()}})}
-async function loadJumieCustomerSupport(){
- const box=$('jumieCustomerSupport');if(!box)return;
- const session=await getFreshCustomerSession().catch(()=>null);
- if(!session?.user?.id||!session?.access_token){box.innerHTML='<p class="account-note">Please sign in to chat with JUMIE Support.</p>';return}
- const headers={apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'};
- const postMessage=async(convId,body)=>{const r=await fetch(URL+'/rest/v1/jumie_support_messages',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({conversation_id:convId,sender_id:session.user.id,body})});if(!r.ok)throw Error((await r.text()).slice(0,180))};
- try{
-  const r=await fetch(URL+'/rest/v1/jumie_support_conversations?select=id,status,created_at,updated_at&customer_id=eq.'+encodeURIComponent(session.user.id)+'&order=updated_at.desc&limit=1',{headers,cache:'no-store'});if(!r.ok)throw Error('Could not load your support chat.');
-  const conv=(await r.json())[0];
-  if(!conv){box.innerHTML='<div class="jchat-home"><div class="jchat-brand">JUMIE <span class="jchat-brand-chevron">⌄</span></div><div class="jchat-welcome"><h2>Welcome!</h2><p class="jchat-help-title">How can we help you?</p><div class="jchat-card"><b>Start a conversation with<br> our team of experts now!</b><div class="jchat-privacy">To access JUMIE Privacy Notice<br>please click <a href="#privacy" id="jchatPrivacy">here</a></div><div class="jchat-avatars"><span>👩🏽‍💼</span><span>👩🏻‍💻</span><span>👨🏽‍💼</span></div><button id="jchatNew">New Conversation</button></div></div></div>';
-   $('jchatNew').onclick=async()=>{const btn=$('jchatNew');btn.disabled=true;btn.textContent='Starting…';try{const cr=await fetch(URL+'/rest/v1/jumie_support_conversations',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({customer_id:session.user.id,subject:'JUMIE Chat Support'})});if(!cr.ok)throw Error((await cr.text()).slice(0,180));await loadJumieCustomerSupport()}catch(e){btn.disabled=false;btn.textContent='New Conversation';alert(e.message)}};return;
-  }
-  const mr=await fetch(URL+'/rest/v1/jumie_support_messages?select=id,sender_id,body,created_at&conversation_id=eq.'+encodeURIComponent(conv.id)+'&order=created_at.asc&limit=200',{headers,cache:'no-store'});if(!mr.ok)throw Error('Could not load support messages.');const messages=await mr.json(),mine=messages.filter(m=>m.sender_id===session.user.id),last=mine.map(m=>m.body);
-  let stage='start';if(last.some(x=>/^FLOW:existing:yes$/.test(x)))stage='order';else if(last.some(x=>/^FLOW:existing:no$/.test(x)))stage='topics';else if(last.some(x=>/^FLOW:topic:/.test(x)))stage='details';else if(last.some(x=>/^FLOW:orderref:/.test(x)))stage='details';
-  const addChoice=(label,value)=>'<button type="button" class="jchat-choice" data-jchat="'+esc(value)+'">'+esc(label)+'</button>';
-  let flow='';
-  if(!mine.length)flow='<div class="jchat-bubble bot">Hi! I am JUMIE virtual assistant. I am here to answer your questions.</div><div class="jchat-question"><div class="jchat-icon">📦</div><b>Are you contacting us regarding an existing order?</b>'+addChoice('Yes','FLOW:existing:yes')+addChoice('No','FLOW:existing:no')+'</div>';
-  else if(stage==='order')flow='<div class="jchat-question"><b>Please enter your order number so our team can assist.</b><form id="jchatOrderForm"><input name="orderref" required maxlength="100" placeholder="Order number"><button>Continue</button></form></div>';
-  else if(stage==='topics')flow='<div class="jchat-question"><div class="jchat-icon">❔</div><b>What can I help you with?</b>'+addChoice('I want to place an order','FLOW:topic:Place an order')+addChoice('Account setting inquiry','FLOW:topic:Account setting inquiry')+addChoice('Payment and voucher inquiry','FLOW:topic:Payment and voucher inquiry')+addChoice('Another general inquiry','FLOW:topic:Another general inquiry')+addChoice('Order related inquiry','FLOW:topic:Order related inquiry')+'</div>';
-  else flow='<div class="jchat-question"><b>Thank you. Please add a short message for our support team.</b><form id="jchatDetailsForm"><textarea name="details" rows="3" maxlength="4000" required placeholder="Type your message here"></textarea><button>Send to Support</button></form></div>';
-  const transcript=messages.map(m=>'<div class="jchat-bubble '+(m.sender_id===session.user.id?'customer':'bot')+'">'+esc(m.body.replace(/^FLOW:/,'')).replace(/\n/g,'<br>')+'<small>'+new Date(m.created_at).toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'})+'</small></div>').join('');
-  box.innerHTML='<div class="jchat-shell"><div class="jchat-top"><button type="button" id="jchatBack">‹</button><b>JUMIE　Chat Support</b><button type="button" id="jchatCollapse">⌄</button></div><div class="jchat-thread" id="jchatThread">'+transcript+flow+'</div><div class="jchat-compose">You can continue using the guided options above <span>✎</span></div><p id="jchatStatus" role="status"></p></div>';
-  const thread=$('jchatThread');thread.scrollTop=thread.scrollHeight;
-  const sendFlow=async value=>{box.querySelectorAll('.jchat-choice').forEach(x=>x.disabled=true);try{await postMessage(conv.id,value);await loadJumieCustomerSupport()}catch(e){$('jchatStatus').textContent=e.message;box.querySelectorAll('.jchat-choice').forEach(x=>x.disabled=false)}};
-  box.querySelectorAll('[data-jchat]').forEach(btn=>btn.onclick=()=>sendFlow(btn.dataset.jchat));
-  $('jchatOrderForm')?.addEventListener('submit',async e=>{e.preventDefault();const v=new FormData(e.currentTarget).get('orderref');await sendFlow('FLOW:orderref:'+String(v).trim())});
-  $('jchatDetailsForm')?.addEventListener('submit',async e=>{e.preventDefault();const v=String(new FormData(e.currentTarget).get('details')||'').trim();if(!v)return;try{await postMessage(conv.id,v);await loadJumieCustomerSupport()}catch(err){$('jchatStatus').textContent=err.message}});
-  $('jchatBack').onclick=()=>{if(typeof setView==='function')setView('account');else location.hash='#account'};
-  $('jchatCollapse').onclick=()=>box.classList.toggle('jchat-collapsed');
-  if(window.jumieSupportPoll)clearInterval(window.jumieSupportPoll);window.jumieSupportPoll=setInterval(()=>{if(document.visibilityState==='visible')loadJumieCustomerSupport()},7000);
- }catch(e){box.innerHTML='<p class="account-note">'+esc(e.message)+'</p><button type="button" id="retryJumieSupport">Try again</button>';$('retryJumieSupport')?.addEventListener('click',loadJumieCustomerSupport)}
-}
-async function loadJumieAdminSupport(){
- const panel=$('jumieSupportPanel'),target=$('jumieSupportAdminList');if(!panel||!target)return;
- try{
-  const session=await getFreshCustomerSession().catch(()=>null);if(!session?.access_token){panel.style.display='none';return}
-  const headers={apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'};
-  const check=await fetch(URL+'/rest/v1/rpc/is_jumie_admin',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:'{}',cache:'no-store'});
-  if(!check.ok||await check.json()!==true){panel.style.display='none';return}
-  panel.style.display='block';
-  const r=await fetch(URL+'/rest/v1/jumie_support_conversations?select=id,customer_id,status,created_at,updated_at&order=updated_at.desc&limit=100',{headers,cache:'no-store'});
-  if(!r.ok)throw Error('Could not load customer support chats.');
-  const chats=await r.json();
-  if(!chats.length){target.innerHTML='<p class="account-note">No customer support chats yet.</p>';return}
-  target.innerHTML=chats.map(c=>'<div class="seller-item"><b>Customer '+esc(c.customer_id.slice(0,8))+'…</b><p class="hint">'+esc(c.status.toUpperCase())+' · '+new Date(c.updated_at||c.created_at).toLocaleString('en-NG')+'</p><button type="button" data-admin-support-open="'+esc(c.id)+'">Open and reply</button></div>').join('')+'<div id="jumieAdminSupportThread"></div>';
-  target.querySelectorAll('[data-admin-support-open]').forEach(b=>b.addEventListener('click',()=>openJumieAdminSupportThread(b.dataset.adminSupportOpen,session)));
- }catch(e){panel.style.display='block';target.innerHTML='<p class="account-note">'+esc(e.message)+'</p>'}
-}
-async function openJumieAdminSupportThread(id,session){
- const box=$('jumieAdminSupportThread');if(!box)return;
- const headers={apikey:KEY,Authorization:'Bearer '+session.access_token,Accept:'application/json'};
- try{
-  const r=await fetch(URL+'/rest/v1/jumie_support_messages?select=id,sender_id,body,created_at&conversation_id=eq.'+encodeURIComponent(id)+'&order=created_at.asc&limit=200',{headers,cache:'no-store'});
-  if(!r.ok)throw Error('Could not load this chat.');
-  const messages=await r.json();
-  box.innerHTML='<h3>Customer support conversation</h3>'+(messages.length?messages.map(m=>'<div class="seller-item"><b>'+ (m.sender_id===session.user.id?'You (Support)':'Customer')+'</b><p>'+esc(m.body)+'</p><small class="hint">'+new Date(m.created_at).toLocaleString('en-NG')+'</small></div>').join(''):'<p class="account-note">No messages yet.</p>')+'<form id="jumieAdminSupportReply"><label>Reply<textarea name="body" rows="3" maxlength="4000" required></textarea></label><button type="submit">Send reply</button></form><button type="button" id="closeJumieSupportChat" class="secondary">Close chat</button><p id="jumieAdminSupportStatus" class="account-note" role="status"></p>';
-  $('jumieAdminSupportReply')?.addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button'),body=String(new FormData(form).get('body')||'').trim();if(!body)return;btn.disabled=true;btn.textContent='Sending…';try{const sr=await fetch(URL+'/rest/v1/jumie_support_messages',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({conversation_id:id,sender_id:session.user.id,body})});if(!sr.ok)throw Error((await sr.text()).slice(0,180));await openJumieAdminSupportThread(id,session);await loadJumieAdminSupport()}catch(err){$('jumieAdminSupportStatus').textContent=err.message;btn.disabled=false;btn.textContent='Send reply'}});
-  $('closeJumieSupportChat')?.addEventListener('click',async()=>{const cr=await fetch(URL+'/rest/v1/jumie_support_conversations?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{...headers,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:'closed'})});if(!cr.ok){$('jumieAdminSupportStatus').textContent='Could not close chat.';return}await loadJumieAdminSupport()});
- }catch(e){box.innerHTML='<p class="account-note">'+esc(e.message)+'</p>'}
-}
-function showView(view){const ids={home:'homeView',categories:'categoriesView',cart:'cartView',wishlist:'wishlistView',account:'accountView'};Object.entries(ids).forEach(([k,id])=>$(id)?.classList.toggle('active',k===view));document.querySelectorAll('.bottomnav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='categories')renderCategories();if(view==='wishlist')renderWishlist();if(view==='account'){const s=readCustomerSession();loadJumieCustomerSupport();loadJumieAdminSupport();$('accountWelcome').innerHTML=s&&s.user?'<h2>Welcome '+esc((s.user.email||'JUMIE Online Shopping customer').split('@')[0])+'!</h2><p>'+esc(s.user.email||'')+'</p>':'<h2>Welcome to JUMIE!</h2><p>Sign in to manage your account.</p>';}if(view==='cart')renderCart();window.scrollTo({top:0,behavior:'smooth'})}
+function showView(view){const ids={home:'homeView',categories:'categoriesView',cart:'cartView',wishlist:'wishlistView',account:'accountView'};Object.entries(ids).forEach(([k,id])=>$(id)?.classList.toggle('active',k===view));document.querySelectorAll('.bottomnav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='categories')renderCategories();if(view==='wishlist')renderWishlist();if(view==='account'){const s=readCustomerSession();$('accountWelcome').innerHTML=s&&s.user?'<h2>Welcome '+esc((s.user.email||'JUMIE Online Shopping customer').split('@')[0])+'!</h2><p>'+esc(s.user.email||'')+'</p>':'<h2>Welcome to JUMIE!</h2><p>Sign in to manage your account.</p>';}if(view==='cart')renderCart();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.bottomnav [data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 /* Reliable delegated Add to Cart handler for products rendered after inventory loads. */
 document.addEventListener('click',function(event){
@@ -932,14 +872,14 @@ document.addEventListener('click',async e=>{
   const result=await response.json().catch(()=>({}));
   if(!response.ok||result.success!==true)throw Error(result.message||result.error||'Could not mark this order delivered (HTTP '+response.status+').');
   await loadAdminOrders();
-  await loadJumieAdminSupport();
+  await 
  }catch(error){alert(error.message);button.disabled=false;button.textContent='Mark as Delivered'}
 });
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='refreshAdminOrders')loadAdminOrders()});
-document.addEventListener('click',e=>{if(e.target&&e.target.id==='refreshSupportAdmin')loadJumieAdminSupport()});
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='refreshSupportAdmin')});
 function showCustomer(){
  const s=readCustomerSession(),state=$('accountState'),form=$('accountForm');
- if(s&&s.user){loadAdminOrders();loadJumieAdminSupport();loadSellerCenter();state.innerHTML='<b>Signed in as '+esc(s.user.email||'JUMIE Online Shopping customer')+'</b>';form.style.display='none';$('accountMessage').textContent='You are signed in. Your orders are available below.';let b=document.getElementById('accountLogout');if(!b){b=document.createElement('button');b.id='accountLogout';b.textContent='Log Out';b.onclick=()=>{localStorage.removeItem(AUTH_STORE);showCustomer();$('accountMessage').textContent='You have been signed out.'};state.appendChild(b)}loadCustomerOrders()}
+ if(s&&s.user){loadAdminOrders();loadSellerCenter();state.innerHTML='<b>Signed in as '+esc(s.user.email||'JUMIE Online Shopping customer')+'</b>';form.style.display='none';$('accountMessage').textContent='You are signed in. Your orders are available below.';let b=document.getElementById('accountLogout');if(!b){b=document.createElement('button');b.id='accountLogout';b.textContent='Log Out';b.onclick=()=>{localStorage.removeItem(AUTH_STORE);showCustomer();$('accountMessage').textContent='You have been signed out.'};state.appendChild(b)}loadCustomerOrders()}
  else{$('adminOrdersPanel').style.display='none';$('sellerCenterPanel').style.display='none';$('adminSellerPanel').style.display='none';state.textContent='Sign in or create an account to get started.';form.style.display='flex';let b=document.getElementById('accountLogout');if(b)b.remove();loadCustomerOrders()}
 }
 async function customerAuth(mode){
